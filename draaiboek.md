@@ -43,7 +43,7 @@ Jouw rol: vragen stellen en niet voorzeggen. Neem het spel niet over. Bruikbare 
 |---|---|---|
 | 0–5 | Zelf ervaren | Geen uitleg vooraf. Speel staand twee minuten "Commando" (Simon zegt): alleen doen wat ik zeg als ik eerst "commando" zeg. Vraag daarna: wat maakte het moeilijk? Wat deed je om niet in de val te lopen? |
 | 5–12 | Deel 1: Zoek de T | Iedereen doet "Zoek de T" op de eigen Chromebook (ongeveer 3 minuten). Geen uitleg vooraf over pop-out. Daarna in tweetallen: bij welke ronde maakte het aantal letters het meest uit? Laat dan dia 3 van de lespagina zien. |
-| 12–21 | Eyetracker | Eén vrijwilliger, de rest kijkt mee. Eerst instellen (9 stippen), dan het toernooi: de kinderen kiezen drie of vier plaatjes waarvan zij denken dat ze onweerstaanbaar zijn en voorspellen in tweetallen de winnaar. Zie "Het toernooi" hieronder. |
+| 12–21 | Eyetracker | De kinderen kiezen eerst samen drie of vier plaatjes waarvan zij denken dat ze onweerstaanbaar zijn en voorspellen in tweetallen de winnaar. Pas daarna gaat één vrijwilliger zitten en stelt de camera in (9 stippen). Zo hoeft het kind alleen stil te zitten tijdens het kijken. Zie "Het toernooi" hieronder. |
 | 21–26 | Vraag en voorspelling | Onderzoeksvraag: wat leidt het meest af? Tweetallen bedenken afleiders. Kies samen twee tegels. Elk tweetal zet een voorspelling op het vel. Dia 6 van de lespagina toont de stappen. |
 | 26–35 | Deel 2, ronde 1 | Iedereen doet "Zoek het visje" met dezelfde twee afleiders. Daarna zet elk kind stippen op het vel en vergelijkt met het maatje. |
 | 35–40 | Het brein | Nu pas de uitleg, aan de hand van wat ze zagen: dia 5 van de lespagina. Aandacht is een zaklamp. De baas in je hoofd kiest waar de lamp schijnt. De alarmbel trekt de lamp ergens anders heen. |
@@ -60,7 +60,8 @@ Voor de middenbouw: sla zo nodig ronde 2 over en neem meer tijd voor de eyetrack
 - **Eigen plaatje erbij (internet nodig).** Zoek het plaatje in een ander tabblad, klik met rechts op "Kopieer afbeelding", ga terug naar het menu en druk ⌘V. Slepen naar het scherm of "Bestand kiezen" werkt ook. Typ de naam onder het plaatje.
 - **Via Claude.** Vraag Claude om een plaatje in `plaatjes/eigen/` te zetten. Het verschijnt zodra je terug bent in het menu. Eigen plaatjes staan alleen op jouw laptop en verdwijnen uit de pagina als je haar herlaadt (die uit `plaatjes/eigen/` komen terug).
 - **Spelen.** De winnaar blijft staan en krijgt telkens een nieuwe uitdager. Met vier plaatjes zijn dat drie partijen van ongeveer een halve minuut. Aan het eind toont het scherm de winnaar en alle partijen.
-- **Bijstellen.** Voor elke partij klikt het kind één keer op de vier hoekstippen. Een stip wordt groen als de camera de blik op die stip ziet. Niet groen? Doorklikken mag altijd. Wordt bijna niets groen, kies dan "Opnieuw instellen" in het menu. Het bijstellen kun je uitzetten met het vinkje in het menu.
+- **Instellen.** De grote instelling (9 stippen, 5 keer klikken) komt vanzelf zodra je het toernooi of een duel start, dus na het kiezen. Een stip wordt groen als de camera de blik op die stip ziet. Niet groen? Doorklikken mag altijd.
+- **Na elke partij** kies je uit drie knoppen: "Door" (of Enter) gaat meteen verder, "Snel bijstellen (1×)" laat het kind één keer op de vier hoekstippen klikken, en "Helemaal opnieuw (5×)" doet de grote instelling over. Gebruik de laatste als een ander kind gaat zitten of als bijna geen stip groen wordt.
 - **Eerlijk blijven.** De volgorde is geloot en elk plaatje speelt niet tegen elk ander plaatje. De winnaar is dus de winnaar van dit ene kind in deze volgorde. Vraag de kinderen hoe je het eerlijker zou maken.
 
 ## Wat de bronnen zeggen over aandacht in de klas
@@ -102,7 +103,7 @@ Wees eerlijk over de uitkomst. Met tien kinderen kan het verschil klein zijn of 
 |---|---|
 | De link opent niet op de Chromebooks | Gebruik de papieren zoekbladen: 30 seconden per blad, strepen tellen, rustig blad tegen druk blad. |
 | Eén Chromebook hapert | Laat het tweetal om de beurt op één Chromebook werken. |
-| De eyetracker volgt slecht | Meer licht op het gezicht, hoofd stil, opnieuw instellen. Lukt het niet, laat dan de demo op `webgazer.cs.brown.edu/collision.html` zien. |
+| De eyetracker volgt slecht | Meer licht op het gezicht, hoofd stil, en "Helemaal opnieuw (5×)" na een duel. Lukt het niet, laat dan de demo op `webgazer.cs.brown.edu/collision.html` zien. |
 | Een plaatje ontbreekt in een duel | De pagina toont dan een emoji. De proef werkt hetzelfde. |
 
 ## Bronnen en wat ze waard zijn

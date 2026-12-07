@@ -24,12 +24,10 @@
   <h1>Kies een proef</h1>
   <div class="rij">
     <button id="vrij" class="start">Vrij kijken</button>
-    <button id="opnieuw-kal" class="start grijs">Opnieuw instellen</button>
+    <button id="opnieuw-kal" class="start grijs">Camera nu instellen</button>
   </div>
-  <div class="rij">
-    <label class="vink"><input type="checkbox" id="stip-tonen" checked> Rode stip tonen tijdens het duel</label>
-    <label class="vink"><input type="checkbox" id="kort-instellen" checked> Kort bijstellen voor elk duel (4 hoeken)</label>
-  </div>
+  <label class="vink"><input type="checkbox" id="stip-tonen" checked> Rode stip tonen tijdens het duel</label>
+  <p class="zacht">Kies eerst de plaatjes. Het instellen van de camera komt daarna, vlak voor het kijken.</p>
   <div class="toernooi">
     <h2>🏆 Toernooi: wat is onweerstaanbaar?</h2>
     <p class="zacht">Tik de plaatjes aan die meedoen. Eigen plaatje erbij? Kopieer het en druk ⌘V, of sleep het op dit scherm.</p>
@@ -58,7 +56,12 @@
   <div id="duel-uitslag" class="verborgen">
     <div class="balkrij"><span id="tijd-links"></span><div class="tweebalk"><div id="balk-links"></div><div id="balk-rechts"></div></div><span id="tijd-rechts"></span></div>
     <p id="duel-tekst" class="groot"></p>
-    <div class="rij"><button id="volgend-duel" class="start">Volgende ➜</button><button class="terug start grijs">Menu</button></div>
+    <div class="rij">
+      <button id="volgend-duel" class="start">Door ➜ (Enter)</button>
+      <button id="door-snel" class="start grijs bijstellen">Snel bijstellen (1×)</button>
+      <button id="door-vol" class="start grijs bijstellen">Helemaal opnieuw (5×)</button>
+      <button class="terug start grijs">Menu</button>
+    </div>
   </div>
 </section>
 

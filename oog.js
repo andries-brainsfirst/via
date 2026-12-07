@@ -44,7 +44,7 @@
 
   const $ = (id) => document.getElementById(id);
   const seconden = (ms) => (ms / 1000).toFixed(1).replace('.', ',');
-  const staat = { duel: null, meting: null, gedaan: {}, kal: null, toernooi: null, gekozen: new Set(), eigenTeller: 0, eigenBekend: new Set() };
+  const staat = { duel: null, meting: null, gedaan: {}, kal: null, gekalibreerd: false, toernooi: null, gekozen: new Set(), eigenTeller: 0, eigenBekend: new Set() };
 
   function toon(id) {
     document.querySelectorAll('.scherm').forEach((s) => s.classList.toggle('actief', s.id === id));
@@ -93,8 +93,7 @@
       webgazer.applyKalmanFilter(true);
       webgazer.setRegression('ridge').setGazeListener(opKijk);
       await webgazer.begin();
-      webgazer.showVideoPreview(true).showPredictionPoints(true);
-      startKalibratie();
+      naarMenu();
     } catch (fout) {
       $('status').textContent = `Het lukt niet: ${fout && fout.message ? fout.message : fout}. Staat de camera aan in de browser?`;
       $('camera-aan').disabled = false;
@@ -137,9 +136,18 @@
     toon('o-kalibratie');
   }
 
-  function startKalibratie() {
+  function startKalibratie(na) {
     webgazer.clearData();
-    kalibreer(STIPPEN, KLIKS, 'Kijk naar elke stip en klik er 5 keer op. Hoofd stil houden! Wordt de stip groen? Dan volgt de camera je ogen goed. Niet groen? Klik gewoon door.', true, naarMenu);
+    kalibreer(STIPPEN, KLIKS, 'Ga goed zitten en houd je hoofd stil. Kijk naar elke stip en klik er 5 keer op. Wordt de stip groen? Dan volgt de camera je ogen goed. Niet groen? Klik gewoon door.', true, () => {
+      staat.gekalibreerd = true;
+      na();
+    });
+  }
+
+  function metKalibratie(soort, na) {
+    if (soort === 'vol' || !staat.gekalibreerd) startKalibratie(na);
+    else if (soort === 'snel') kalibreer(HOEKEN, 1, 'Even bijstellen: kijk naar elke hoek en klik één keer op de stip. Groen is goed, maar doorklikken mag altijd.', false, na);
+    else na();
   }
 
   function naarMenu() {
@@ -172,7 +180,7 @@
       mini.className = 'mini';
       mini.append(plaatjeEl(a, 'nood-mini'), plaatjeEl(b, 'nood-mini'));
       knop.append(mini, `${PLAATJES[a].naam} of ${PLAATJES[b].naam}`);
-      knop.addEventListener('click', () => speel({ soort: 'vast', i }, DUELS[i]));
+      knop.addEventListener('click', () => speel({ soort: 'vast', i }, DUELS[i], 'geen'));
       lijst.appendChild(knop);
     });
     Object.keys(PLAATJES).forEach((sleutel) => voegKandidaatToe(sleutel, false));
@@ -271,6 +279,10 @@
   }
 
   function startVrij() {
+    metKalibratie('geen', toonVrij);
+  }
+
+  function toonVrij() {
     const veld = $('vrij-veld');
     veld.innerHTML = '';
     [['🐶', 15, 20], ['🍕', 50, 15], ['🚀', 85, 22], ['⚽', 20, 75], ['🦄', 55, 55], ['🎮', 82, 78]].forEach(([e, x, y]) => {
@@ -284,15 +296,11 @@
     toon('o-vrij');
   }
 
-  function speel(bron, paar) {
+  function speel(bron, paar, kalibratie) {
     const kanten = paar.slice();
     if (Math.random() < 0.5) kanten.reverse();
     staat.duel = { bron, paar, links: kanten[0], rechts: kanten[1] };
-    if ($('kort-instellen').checked) {
-      kalibreer(HOEKEN, 1, 'Even bijstellen: kijk naar elke hoek en klik één keer op de stip. Groen is goed, maar doorklikken mag altijd.', false, toonDuel);
-    } else {
-      toonDuel();
-    }
+    metKalibratie(kalibratie, toonDuel);
   }
 
   function toonDuel() {
@@ -341,7 +349,7 @@
     $('balk-links').style.width = totaal ? `${(m.links / totaal) * 100}%` : '50%';
     $('balk-rechts').style.width = totaal ? `${(m.rechts / totaal) * 100}%` : '50%';
     let tekst = 'Geen ogen gevonden. Stel de camera opnieuw in.';
-    let knop = 'Volgende ➜';
+    let knop = 'Door ➜ (Enter)';
     const t = staat.toernooi;
     if (totaal) {
       const winnaarSleutel = m.links >= m.rechts ? d.links : d.rechts;
@@ -357,13 +365,15 @@
         t.volgende++;
         const over = t.rij.length - t.volgende;
         tekst = over ? `${winnaar} wint en blijft staan. Nog ${over} ${over === 1 ? 'uitdager' : 'uitdagers'}.` : `${winnaar} wint de laatste partij!`;
-        knop = over ? 'Volgende partij ➜' : 'Naar de winnaar 🏆';
+        knop = over ? 'Volgende partij ➜ (Enter)' : 'Naar de winnaar 🏆 (Enter)';
       }
     } else if (d.bron.soort === 'toernooi') {
-      knop = 'Partij opnieuw ➜';
+      knop = 'Partij opnieuw ➜ (Enter)';
     }
     $('duel-tekst').textContent = tekst;
     $('volgend-duel').textContent = knop;
+    const laatste = d.bron.soort === 'toernooi' && t.volgende >= t.rij.length;
+    document.querySelectorAll('.bijstellen').forEach((k) => k.classList.toggle('verborgen', laatste));
     $('duel-uitslag').classList.remove('verborgen');
     webgazer.showPredictionPoints(false);
   }
@@ -375,12 +385,12 @@
       [rij[i], rij[j]] = [rij[j], rij[i]];
     }
     staat.toernooi = { rij, kampioen: rij[0], volgende: 1, partijen: [] };
-    speelPartij();
+    speelPartij('geen');
   }
 
-  function speelPartij() {
+  function speelPartij(kalibratie) {
     const t = staat.toernooi;
-    speel({ soort: 'toernooi' }, [t.kampioen, t.rij[t.volgende]]);
+    speel({ soort: 'toernooi' }, [t.kampioen, t.rij[t.volgende]], kalibratie);
   }
 
   function toonWinnaar() {
@@ -398,23 +408,31 @@
     toon('o-winnaar');
   }
 
-  function volgende() {
+  function volgende(kalibratie) {
     const d = staat.duel;
     if (d.bron.soort === 'vast') {
       const i = (d.bron.i + 1) % DUELS.length;
-      speel({ soort: 'vast', i }, DUELS[i]);
+      speel({ soort: 'vast', i }, DUELS[i], kalibratie);
       return;
     }
     const t = staat.toernooi;
-    if (t.volgende < t.rij.length) speelPartij(); else toonWinnaar();
+    if (t.volgende < t.rij.length) speelPartij(kalibratie); else toonWinnaar();
   }
 
   bouwMenu();
   werkToernooiKnopBij();
   $('camera-aan').addEventListener('click', cameraAan);
   $('vrij').addEventListener('click', startVrij);
-  $('opnieuw-kal').addEventListener('click', startKalibratie);
-  $('volgend-duel').addEventListener('click', volgende);
+  $('opnieuw-kal').addEventListener('click', () => startKalibratie(naarMenu));
+  $('volgend-duel').addEventListener('click', () => volgende('geen'));
+  $('door-snel').addEventListener('click', () => volgende('snel'));
+  $('door-vol').addEventListener('click', () => volgende('vol'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.repeat) return;
+    if (!$('o-duel').classList.contains('actief') || $('duel-uitslag').classList.contains('verborgen')) return;
+    e.preventDefault();
+    volgende('geen');
+  });
   $('start-toernooi').addEventListener('click', startToernooi);
   $('eigen-bestand').addEventListener('change', (e) => {
     voegBestandenToe(e.target.files);

@@ -16,7 +16,7 @@ button { font: inherit; cursor: pointer; }
 .vink { font-size: 20px; display: flex; gap: 10px; align-items: center; }
 .vink input { width: 24px; height: 24px; }
 
-.kal-tekst { position: absolute; top: 38%; left: 50%; transform: translateX(-50%); width: 60%; font-size: 26px; z-index: 5; pointer-events: none; }
+.kal-tekst { position: absolute; top: 20%; left: 50%; transform: translateX(-50%); width: 60%; font-size: 26px; z-index: 5; pointer-events: none; }
 .kal-stip { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 4px solid #12324a; background: #ffd43b; z-index: 100000; padding: 0; font-size: 16px; font-weight: 700; color: #12324a; }
 .kal-stip.raak { background: #2f9e44; border-color: #2f9e44; color: #fff; box-shadow: 0 0 0 10px rgba(47, 158, 68, 0.3); }
 .kal-stip.klaar { opacity: 0.45; }

@@ -1,15 +1,15 @@
 window.TL = (() => {
   const VORM = { T: 'M5 7H35M20 7V35', L: 'M9 5V33H35' };
-  const hoek = () => Math.floor(Math.random() * 360);
+  const willekeurig = () => Math.floor(Math.random() * 360);
 
   function letter(soort, kleur, hoek, maat) {
-    return `<svg width="${maat}" height="${maat}" viewBox="0 0 40 40"><path d="${VORM[soort]}" transform="rotate(${hoek} 20 20)" fill="none" stroke="${kleur}" stroke-width="6" stroke-linecap="square"/></svg>`;
+    return `<svg width="${maat}" height="${maat}" viewBox="0 0 40 40" overflow="visible"><path d="${VORM[soort]}" transform="rotate(${hoek} 20 20)" fill="none" stroke="${kleur}" stroke-width="6" stroke-linecap="square"/></svg>`;
   }
 
   function uiterlijk(conditie, doel) {
-    if (conditie === 'kleur') return { kleur: doel ? '#e03131' : '#111', hoek: hoek() };
+    if (conditie === 'kleur') return { kleur: doel ? '#e03131' : '#111', hoek: willekeurig() };
     if (conditie === 'stand') return { kleur: '#111', hoek: doel ? 15 : 0 };
-    return { kleur: '#111', hoek: hoek() };
+    return { kleur: '#111', hoek: willekeurig() };
   }
 
   function vul(veld, { conditie, aantal, maat, kant }) {

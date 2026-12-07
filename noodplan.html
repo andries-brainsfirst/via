@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Zoekbladen op papier</title>
+<style>
+  @page { size: A4 portrait; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; color: #111; }
+  .uitleg { padding: 16px; max-width: 700px; margin: 0 auto; font-size: 17px; line-height: 1.5; }
+  .uitleg button { font-size: 18px; padding: 8px 20px; }
+  .blad { width: 190mm; height: 272mm; margin: 0 auto; page-break-after: always; display: flex; flex-direction: column; }
+  .kop { display: flex; justify-content: space-between; align-items: baseline; font-size: 15pt; font-weight: 700; border-bottom: 2px solid #111; padding-bottom: 2mm; margin-bottom: 3mm; }
+  .kop span { font-weight: 400; font-size: 11pt; }
+  .veld { flex: 1; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(14, 1fr); position: relative; }
+  .cel { display: flex; align-items: center; justify-content: center; font-size: 22pt; }
+  .cel svg { width: 13mm; height: auto; }
+  .cel.links svg { transform: scaleX(-1); }
+  .druk { background: repeating-linear-gradient(45deg, #fff3bf 0 8mm, #ffd6e7 8mm 16mm, #d0f4ff 16mm 24mm); }
+  @media print { .uitleg { display: none; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="uitleg">
+  <h1>Zoekbladen op papier (noodplan)</h1>
+  <p>Gebruik dit als de Chromebooks de website niet kunnen openen. Print voor elk kind blad A en blad B, in kleur.</p>
+  <p><b>Opdracht:</b> zet in 30 seconden een streep door zoveel mogelijk <b>oranje visjes die naar links zwemmen</b>. Jij houdt de tijd bij. Daarna tellen de kinderen hun strepen. Blad A is rustig, blad B is druk. Laat de helft van de groep met A beginnen en de andere helft met B.</p>
+  <p>Op elk blad staan evenveel doelvisjes: <b id="aantal"></b>.</p>
+  <button onclick="window.print()">Printen</button>
+</div>
+<div id="bladen"></div>
+<script>
+(() => {
+  const KLEUREN = ['#7048e8', '#2f9e44', '#1971c2'];
+  const DRUKTE = ['🐶', '🚀', '🎉', '🍕', '👻', '🦄', '⚽', '🎮', '🌈', '💬'];
+  const DOELEN = 22;
+  const CELLEN = 140;
+  let zaad = 7;
+  const willekeur = () => { zaad = (zaad * 16807) % 2147483647; return zaad / 2147483647; };
+  const vis = (kleur) => `<svg viewBox="0 0 100 60"><polygon points="2,8 30,30 2,52" fill="${kleur}"/><ellipse cx="58" cy="30" rx="38" ry="22" fill="${kleur}"/><circle cx="80" cy="23" r="6" fill="#fff"/><circle cx="82" cy="23" r="3" fill="#111"/></svg>`;
+  const maakBlad = (letter, druk) => {
+    const soorten = [];
+    for (let i = 0; i < CELLEN; i++) soorten.push(i < DOELEN ? 'doel' : i < DOELEN * 2 ? 'oranje-rechts' : druk && i < DOELEN * 2 + 30 ? 'drukte' : 'ander');
+    for (let i = soorten.length - 1; i > 0; i--) { const j = Math.floor(willekeur() * (i + 1)); [soorten[i], soorten[j]] = [soorten[j], soorten[i]]; }
+    const cellen = soorten.map((s) => {
+      if (s === 'doel') return `<div class="cel links">${vis('#f76707')}</div>`;
+      if (s === 'oranje-rechts') return `<div class="cel">${vis('#f76707')}</div>`;
+      if (s === 'drukte') return `<div class="cel">${DRUKTE[Math.floor(willekeur() * DRUKTE.length)]}</div>`;
+      return `<div class="cel ${willekeur() < 0.5 ? 'links' : ''}">${vis(KLEUREN[Math.floor(willekeur() * KLEUREN.length)])}</div>`;
+    }).join('');
+    return `<div class="blad"><div class="kop">Blad ${letter} <span>Streep door: oranje visjes die naar links zwemmen ← &nbsp; Aantal: ______</span></div><div class="veld ${druk ? 'druk' : ''}">${cellen}</div></div>`;
+  };
+  document.getElementById('bladen').innerHTML = maakBlad('A', false) + maakBlad('B', true);
+  document.getElementById('aantal').textContent = DOELEN;
+})();
+</script>
+</body>
+</html>

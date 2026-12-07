@@ -1,0 +1,106 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4fbff;
+  color: #12324a;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scherm { display: none; height: 100%; padding: 24px; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; overflow-y: auto; }
+.scherm.actief { display: flex; }
+h1 { font-size: 40px; margin: 0; }
+p { margin: 0; }
+.groot { font-size: 26px; line-height: 1.45; }
+.zacht { color: #5b7a90; font-size: 18px; }
+.oranje { color: #e8590c; }
+.verborgen { display: none !important; }
+.rij { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.rij.klein { gap: 10px; }
+button { font: inherit; cursor: pointer; }
+.keuze {
+  width: 240px; height: 200px; border-radius: 28px; border: 4px solid #9fd3f0; background: #fff;
+  font-size: 28px; font-weight: 700; color: #12324a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+}
+.keuze:hover, .keuze:focus-visible { border-color: #1c7ed6; outline: none; }
+.emoji { font-size: 80px; line-height: 1; }
+.start { font-size: 30px; font-weight: 700; padding: 16px 44px; border-radius: 999px; border: 0; background: #1c7ed6; color: #fff; }
+.start:disabled { background: #b8c9d6; cursor: default; }
+.link { background: none; border: 0; color: #1c7ed6; font-size: 20px; text-decoration: underline; padding: 8px; }
+kbd { display: inline-block; min-width: 54px; padding: 4px 12px; border-radius: 12px; border: 3px solid #12324a; background: #fff; font-size: 30px; font-weight: 700; }
+
+.tegels { display: grid; grid-template-columns: repeat(3, 190px); gap: 16px; }
+.tegel {
+  height: 140px; border-radius: 22px; border: 4px solid #cfe3f0; background: #fff; font-size: 20px; font-weight: 700; color: #12324a;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+}
+.tegel .emoji { font-size: 52px; }
+.tegel.aan { border-color: #2f9e44; background: #e6f8ea; }
+.paneel { background: #fff; border: 3px solid #cfe3f0; border-radius: 20px; padding: 14px 18px; font-size: 20px; max-width: 640px; }
+.emojirij { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0; }
+.emojirij button { font-size: 32px; width: 54px; height: 54px; border-radius: 14px; border: 3px solid transparent; background: #f1f7fb; }
+.emojirij button.aan, .rij.klein button.aan { border-color: #2f9e44; background: #e6f8ea; }
+.rij.klein button { font-size: 18px; font-weight: 700; padding: 8px 16px; border-radius: 999px; border: 3px solid #cfe3f0; background: #fff; color: #12324a; }
+
+.uitleg { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.uitlegvis { display: flex; gap: 60px; align-items: center; }
+.uitlegvis .kant { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 22px; font-weight: 700; }
+
+.scherm.taak { padding: 0; gap: 0; justify-content: stretch; align-items: stretch; overflow: hidden; }
+#zee { position: relative; flex: 1; background: #d5f1ff; overflow: hidden; }
+#zee.fout { animation: schud 0.3s; background: #ffd9d9; }
+#laag-achter, #laag-items, #laag-voor { position: absolute; inset: 0; pointer-events: none; }
+#wacht { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 60px; color: #7fb6d6; display: none; }
+#balk { height: 84px; display: flex; align-items: center; gap: 20px; padding: 0 20px; background: #12324a; }
+.pijl { width: 120px; height: 64px; border-radius: 18px; border: 0; background: #fff; font-size: 40px; font-weight: 700; color: #12324a; }
+.pijl:active { background: #ffd43b; }
+#voortgang { flex: 1; height: 14px; background: #2b516d; border-radius: 999px; overflow: hidden; }
+#voortgang-vulling { height: 100%; width: 0; background: #ffd43b; transition: width 0.2s; }
+
+.item { position: absolute; transform: translate(-50%, -50%); line-height: 1; }
+.item svg { display: block; }
+.item.links svg { transform: scaleX(-1); }
+
+.afl { position: absolute; line-height: 1; }
+.afl.plek { transform: translate(-50%, -50%); font-size: 120px; }
+.afl.pop { animation: pop 0.25s ease-out; }
+.afl.wiebel { animation: wiebel 0.45s ease-in-out infinite; }
+.afl.knipper { animation: knipper 0.35s steps(1) infinite; }
+.afl.vlieg { font-size: 110px; top: 30%; left: -160px; animation: vlieg 2.2s linear infinite; }
+.melding {
+  position: absolute; top: 14px; right: 14px; width: 300px; padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  text-align: left; font-size: 18px; animation: schuifin 0.25s ease-out, tril 0.5s 0.25s ease-in-out infinite;
+}
+.melding b { display: block; font-size: 20px; }
+.flits { position: absolute; inset: 0; animation: flits 0.4s steps(1) infinite; }
+.regen { position: absolute; top: -80px; font-size: 54px; animation: val 1.6s linear infinite; }
+
+@keyframes pop { from { transform: translate(-50%, -50%) scale(0.2); } to { transform: translate(-50%, -50%) scale(1); } }
+@keyframes wiebel { 0%, 100% { transform: translate(-50%, -50%) rotate(-14deg) scale(1); } 50% { transform: translate(-50%, -50%) rotate(14deg) scale(1.15); } }
+@keyframes knipper { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes vlieg { from { left: -160px; } to { left: 105%; } }
+@keyframes schuifin { from { transform: translateX(340px); } to { transform: translateX(0); } }
+@keyframes tril { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes flits { 0% { background: rgba(255, 0, 110, 0.35); } 33% { background: rgba(255, 220, 0, 0.4); } 66% { background: rgba(0, 200, 80, 0.35); } }
+@keyframes val { from { transform: translateY(0) rotate(0); } to { transform: translateY(120vh) rotate(360deg); } }
+@keyframes schud { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+
+#uitslag { width: min(760px, 92vw); display: flex; flex-direction: column; gap: 12px; }
+.regel { display: grid; grid-template-columns: 210px 1fr 150px; align-items: center; gap: 12px; background: #fff; border-radius: 18px; padding: 10px 16px; border: 3px solid #cfe3f0; }
+.regel .naam { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; text-align: left; }
+.regel .naam .emoji { font-size: 40px; }
+.regel .staaf { height: 30px; background: #eaf4fa; border-radius: 999px; overflow: hidden; }
+.regel .staaf div { height: 100%; background: #1c7ed6; border-radius: 999px; }
+.regel.basis .staaf div { background: #2f9e44; }
+.regel .tijd { font-size: 34px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.regel .tijd small { display: block; font-size: 14px; font-weight: 400; color: #5b7a90; }
+
+@media (max-height: 640px) {
+  h1 { font-size: 30px; }
+  .groot { font-size: 21px; }
+  .keuze { height: 150px; }
+  .tegel { height: 110px; }
+  .tegel .emoji { font-size: 40px; }
+  .scherm { gap: 12px; padding: 14px; }
+}

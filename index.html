@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoek het visje</title>
+<link rel="stylesheet" href="taak.css">
+</head>
+<body>
+
+<section id="s-groep" class="scherm actief">
+  <h1>🐟 Zoek het visje</h1>
+  <p class="groot">In welke groep zit je?</p>
+  <div class="rij">
+    <button class="keuze" data-groep="m"><span class="emoji">🐠</span>Middenbouw</button>
+    <button class="keuze" data-groep="b"><span class="emoji">🦈</span>Bovenbouw</button>
+  </div>
+  <button id="vorige" class="link verborgen">Vorige uitslag bekijken</button>
+</section>
+
+<section id="s-afleiders" class="scherm">
+  <h1>Kies de afleiders</h1>
+  <p class="groot">Tik aan wat jullie samen hebben gekozen. <span class="zacht">(1, 2 of 3)</span></p>
+  <div id="tegels" class="tegels"></div>
+  <div id="eigen-paneel" class="paneel verborgen">
+    <p><b>Eigen idee:</b> kies een plaatje en wat het doet.</p>
+    <div id="eigen-emoji" class="emojirij"></div>
+    <div id="eigen-beweging" class="rij klein"></div>
+  </div>
+  <button id="naar-uitleg" class="start" disabled>Verder ➜</button>
+</section>
+
+<section id="s-uitleg" class="scherm">
+  <h1>Zo werkt het</h1>
+  <div class="uitleg">
+    <div class="uitlegvis" id="uitleg-vis"></div>
+    <p class="groot">Zoek het <b class="oranje">oranje visje</b>.</p>
+    <p class="groot">Zwemt het naar links? Druk <kbd>←</kbd><br>Zwemt het naar rechts? Druk <kbd>→</kbd></p>
+    <p class="groot">Wees <b>snel</b> en <b>goed</b>. Let niet op andere dingen!</p>
+  </div>
+  <button id="naar-oefenen" class="start">Eerst oefenen ➜</button>
+</section>
+
+<section id="s-klaar-oefenen" class="scherm">
+  <h1>Goed geoefend! 👍</h1>
+  <p class="groot">Nu het echte onderzoek.<br>Soms gebeurt er iets geks. Blijf het visje zoeken!</p>
+  <button id="naar-taak" class="start">Start ➜</button>
+</section>
+
+<section id="s-taak" class="scherm taak">
+  <div id="zee">
+    <div id="laag-achter"></div>
+    <div id="laag-items"></div>
+    <div id="laag-voor"></div>
+    <div id="wacht">•</div>
+  </div>
+  <div id="balk">
+    <button id="knop-links" class="pijl" aria-label="links">←</button>
+    <div id="voortgang"><div id="voortgang-vulling"></div></div>
+    <button id="knop-rechts" class="pijl" aria-label="rechts">→</button>
+  </div>
+</section>
+
+<section id="s-uitslag" class="scherm">
+  <h1>Jouw uitslag</h1>
+  <p class="zacht">Zo lang deed je over één visje. Hoe langer de balk, hoe langzamer.</p>
+  <div id="uitslag"></div>
+  <p id="conclusie" class="groot"></p>
+  <p class="zacht">Zet je tijden op het grote vel.</p>
+  <button id="opnieuw" class="link">Nog een keer</button>
+</section>
+
+<script src="taak.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4fbff; color: #12324a; overflow: hidden; }
+.scherm { display: none; height: 100%; padding: 24px; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; overflow-y: auto; }
+.scherm.actief { display: flex; }
+.scherm.vol { padding: 0; position: relative; }
+h1 { font-size: 40px; margin: 0; }
+p { margin: 0; }
+.groot { font-size: 26px; line-height: 1.4; }
+.zacht { color: #5b7a90; font-size: 18px; }
+.verborgen { display: none !important; }
+.rij { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+button { font: inherit; cursor: pointer; }
+.start { font-size: 24px; font-weight: 700; padding: 12px 32px; border-radius: 999px; border: 0; background: #1c7ed6; color: #fff; }
+.start.grijs { background: #6b879b; }
+.vink { font-size: 20px; display: flex; gap: 10px; align-items: center; }
+.vink input { width: 24px; height: 24px; }
+
+.kal-tekst { position: absolute; top: 38%; left: 50%; transform: translateX(-50%); width: 60%; font-size: 26px; z-index: 5; pointer-events: none; }
+.kal-stip { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 4px solid #12324a; background: #ffd43b; z-index: 100000; padding: 0; font-size: 16px; font-weight: 700; color: #12324a; }
+.kal-stip.klaar { background: #2f9e44; border-color: #2f9e44; color: #fff; }
+
+.duels { display: grid; grid-template-columns: repeat(4, minmax(150px, 210px)); gap: 12px; }
+.duel-knop { border: 4px solid #cfe3f0; background: #fff; border-radius: 18px; padding: 10px; font-size: 17px; font-weight: 700; color: #12324a; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.duel-knop.gedaan { border-color: #2f9e44; background: #e6f8ea; }
+.duel-knop .mini { display: flex; gap: 6px; }
+.duel-knop .mini > * { width: 84px; height: 52px; border-radius: 8px; object-fit: cover; background: #eaf4fa; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+#overzicht { font-size: 18px; }
+#overzicht table { border-collapse: collapse; margin: 0 auto; }
+#overzicht td, #overzicht th { padding: 4px 14px; border-bottom: 1px solid #cfe3f0; }
+
+#vrij-veld { position: absolute; inset: 0; }
+#vrij-veld span { position: absolute; font-size: 90px; transform: translate(-50%, -50%); }
+.terug { position: relative; z-index: 6; }
+#o-vrij .terug { position: absolute; bottom: 20px; right: 20px; }
+
+#duel-veld { position: absolute; inset: 0; display: flex; background: #1b2733; }
+.helft { flex: 1; display: flex; align-items: center; justify-content: center; padding: 3vw; visibility: hidden; }
+.helft img { max-width: 100%; max-height: 80vh; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+.helft .nood { font-size: 26vw; line-height: 1; }
+#kruis { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 70px; font-weight: 700; }
+#sporen { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#duel-uitslag { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.96); padding: 16px 24px; display: flex; flex-direction: column; gap: 12px; align-items: center; z-index: 6; }
+.balkrij { display: flex; align-items: center; gap: 16px; width: min(900px, 92vw); font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tweebalk { flex: 1; height: 34px; display: flex; border-radius: 999px; overflow: hidden; background: #eaf4fa; }
+#balk-links { background: #f76707; }
+#balk-rechts { background: #1c7ed6; }

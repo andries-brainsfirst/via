@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waar kijk jij?</title>
+<link rel="stylesheet" href="oog.css">
+</head>
+<body>
+
+<section id="o-start" class="scherm actief">
+  <h1>👀 Waar kijk jij?</h1>
+  <p class="groot">De camera volgt je ogen. Er wordt niets opgeslagen of verstuurd.</p>
+  <button id="camera-aan" class="start">Camera aan ➜</button>
+  <p id="status" class="zacht"></p>
+</section>
+
+<section id="o-kalibratie" class="scherm vol">
+  <p id="kal-tekst" class="kal-tekst">Kijk naar elke stip en klik er 5 keer op. Hoofd stil houden!</p>
+  <div id="kal-stippen"></div>
+</section>
+
+<section id="o-menu" class="scherm">
+  <h1>Kies een proef</h1>
+  <div class="rij">
+    <button id="vrij" class="start">Vrij kijken</button>
+    <button id="opnieuw-kal" class="start grijs">Opnieuw instellen</button>
+  </div>
+  <label class="vink"><input type="checkbox" id="stip-tonen" checked> Rode stip tonen tijdens het duel</label>
+  <div id="duels" class="duels"></div>
+  <div id="overzicht"></div>
+</section>
+
+<section id="o-vrij" class="scherm vol">
+  <div id="vrij-veld"></div>
+  <button class="terug start grijs">Terug</button>
+</section>
+
+<section id="o-duel" class="scherm vol">
+  <div id="duel-veld">
+    <div class="helft" id="helft-links"></div>
+    <div class="helft" id="helft-rechts"></div>
+    <div id="kruis">+</div>
+    <canvas id="sporen"></canvas>
+  </div>
+  <div id="duel-uitslag" class="verborgen">
+    <div class="balkrij"><span id="tijd-links"></span><div class="tweebalk"><div id="balk-links"></div><div id="balk-rechts"></div></div><span id="tijd-rechts"></span></div>
+    <p id="duel-tekst" class="groot"></p>
+    <div class="rij"><button id="volgend-duel" class="start">Volgende ➜</button><button class="terug start grijs">Menu</button></div>
+  </div>
+</section>
+
+<script src="vendor/webgazer.js"></script>
+<script src="oog.js"></script>
+</body>
+</html>

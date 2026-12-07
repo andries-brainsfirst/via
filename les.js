@@ -84,29 +84,70 @@
     nieuwPop();
   });
 
-  const lamp = { alarm: false };
+  const LAMP_DUUR = 20000;
+  const ALARM_DUUR = 1500;
+  const ALARMEN = 3;
+  const lamp = { x: 0, y: 0, alarm: false, bezig: false, start: 0, vorige: 0, opBoek: 0, wekkers: [] };
   function zetLamp(x, y) {
+    lamp.x = x;
+    lamp.y = y;
     $('lamp-donker').style.setProperty('--x', `${x}px`);
     $('lamp-donker').style.setProperty('--y', `${y}px`);
+  }
+  function midden(el) {
+    const veld = $('lamp-veld').getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2 - veld.left, y: r.top + r.height / 2 - veld.top };
   }
   $('lamp-veld').addEventListener('pointermove', (e) => {
     if (lamp.alarm) return;
     const r = $('lamp-veld').getBoundingClientRect();
     zetLamp(e.clientX - r.left, e.clientY - r.top);
   });
-  $('alarm-knop').addEventListener('click', () => {
-    if (lamp.alarm) return;
+  function alarm() {
+    if (!lamp.bezig) return;
+    const lokker = kies(Array.from(document.querySelectorAll('#lamp-veld .lokker')));
+    const plek = midden(lokker);
     lamp.alarm = true;
-    const veld = $('lamp-veld').getBoundingClientRect();
-    const tel = $('lamp-telefoon').getBoundingClientRect();
-    $('lamp-telefoon').classList.add('tril');
-    zetLamp(tel.left + tel.width / 2 - veld.left, tel.top + tel.height / 2 - veld.top);
-    $('lamp-tekst').textContent = 'Bzzz! De lamp springt naar de telefoon. De alarmbel wint even van de baas.';
+    lokker.classList.add('tril');
+    $('lamp-veld').classList.add('alarm');
+    zetLamp(plek.x, plek.y);
+    $('lamp-tekst').textContent = `🔔 Alarm! De lamp springt naar ${lokker.textContent}. De alarmbel wint even van de baas.`;
     setTimeout(() => {
       lamp.alarm = false;
-      $('lamp-telefoon').classList.remove('tril');
-      $('lamp-tekst').textContent = 'Nu is de baas weer aan de beurt. Breng de lamp terug naar het boek. Dat kost tijd!';
-    }, 2000);
+      lokker.classList.remove('tril');
+      $('lamp-veld').classList.remove('alarm');
+      if (lamp.bezig) $('lamp-tekst').textContent = 'Nu is de baas weer aan de beurt: breng de lamp terug naar het boek!';
+    }, ALARM_DUUR);
+  }
+  function lampTik() {
+    if (!lamp.bezig) return;
+    const nu = performance.now();
+    const boek = midden($('lamp-boek'));
+    if (Math.hypot(lamp.x - boek.x, lamp.y - boek.y) < 70) lamp.opBoek += nu - lamp.vorige;
+    lamp.vorige = nu;
+    const over = Math.max(0, LAMP_DUUR - (nu - lamp.start));
+    $('lamp-teller').textContent = `nog ${Math.ceil(over / 1000)} s`;
+    if (over > 0) {
+      setTimeout(lampTik, 100);
+      return;
+    }
+    lamp.bezig = false;
+    lamp.wekkers.forEach(clearTimeout);
+    $('lamp-teller').textContent = '';
+    $('lamp-start').disabled = false;
+    $('lamp-start').textContent = 'Nog een keer ➜';
+    $('lamp-tekst').textContent = `Je lamp scheen ${seconden(lamp.opBoek)} van de ${LAMP_DUUR / 1000} seconden op het boek. De alarmbel ging ${ALARMEN} keer af. Waar bleef de rest van de tijd?`;
+  }
+  $('lamp-start').addEventListener('click', () => {
+    const boek = midden($('lamp-boek'));
+    zetLamp(boek.x, boek.y);
+    Object.assign(lamp, { bezig: true, alarm: false, start: performance.now(), vorige: performance.now(), opBoek: 0 });
+    const deel = (LAMP_DUUR - 4000) / ALARMEN;
+    lamp.wekkers = Array.from({ length: ALARMEN }, (_, i) => setTimeout(alarm, 2000 + i * deel + Math.random() * (deel - ALARM_DUUR - 500)));
+    $('lamp-start').disabled = true;
+    $('lamp-tekst').textContent = 'Houd de lamp op het boek…';
+    lampTik();
   });
 
   const STAPPEN = [

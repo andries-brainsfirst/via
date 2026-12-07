@@ -36,11 +36,14 @@ button { font: inherit; cursor: pointer; }
 .tl.doel { cursor: pointer; }
 .keuze-emoji { font-size: 34px; width: 62px; height: 62px; border-radius: 14px; border: 3px solid #cfe3f0; background: #fff; }
 
-.proefveld.lamp { background: #fdf6e3; touch-action: none; cursor: none; }
+.proefveld.lamp { background: #fdf6e3; touch-action: none; cursor: crosshair; }
 .proefveld.lamp span { position: absolute; transform: translate(-50%, -50%); font-size: 62px; }
 .proefveld.lamp span.tril { animation: tril 0.25s linear infinite; }
-.lamp-donker { position: absolute; inset: 0; --x: 14%; --y: 30%; background: radial-gradient(circle at var(--x) var(--y), transparent 0, transparent 60px, rgba(8, 20, 32, 0.96) 105px); pointer-events: none; }
+.lamp-donker { position: absolute; inset: 0; --x: 14%; --y: 30%; background: radial-gradient(circle at var(--x) var(--y), transparent 0, transparent 60px, rgba(8, 20, 32, 0.86) 105px); pointer-events: none; }
 @keyframes tril { 0%, 100% { transform: translate(-50%, -50%) rotate(-12deg); } 50% { transform: translate(-50%, -50%) rotate(12deg) scale(1.2); } }
+.lamp-teller { position: absolute; top: 8px; right: 12px; color: #fff; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.proefveld.lamp.alarm { box-shadow: 0 0 0 6px #e03131; }
+.stappenlijst { text-align: left; font-size: 20px; line-height: 1.45; margin: 0; padding-left: 28px; }
 .drie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 
 .stappen { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }

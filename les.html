@@ -84,20 +84,25 @@
 <section class="dia" data-titel="Het brein">
   <p class="nummer">Hoe werkt het?</p>
   <h1>🔦 De zaklamp, de baas en de alarmbel</h1>
-  <p class="groot">Beweeg over het donkere vlak. Probeer de lamp op het boek te houden.</p>
+  <ol class="stappenlijst">
+    <li>Beweeg met je muis of vinger over het donkere vlak. De lichte cirkel is jouw aandacht.</li>
+    <li>Druk op Start en houd de lamp 20 seconden op het <b>boek</b> 📚.</li>
+    <li>Let op: soms gaat de alarmbel. Breng de lamp dan zo snel mogelijk terug.</li>
+  </ol>
   <div id="lamp-veld" class="proefveld lamp">
-    <span style="left:14%;top:30%">📚</span>
-    <span style="left:40%;top:68%">🍕</span>
-    <span style="left:60%;top:26%">⚽</span>
-    <span id="lamp-telefoon" style="left:84%;top:62%">📱</span>
-    <span style="left:28%;top:78%">🐶</span>
-    <span style="left:76%;top:20%">🎮</span>
+    <span id="lamp-boek" style="left:14%;top:30%">📚</span>
+    <span class="lokker" style="left:40%;top:68%">🍕</span>
+    <span class="lokker" style="left:60%;top:26%">⚽</span>
+    <span class="lokker" style="left:84%;top:62%">📱</span>
+    <span class="lokker" style="left:28%;top:78%">🐶</span>
+    <span class="lokker" style="left:76%;top:20%">🎮</span>
     <div id="lamp-donker" class="lamp-donker"></div>
+    <div id="lamp-teller" class="lamp-teller"></div>
   </div>
   <div class="rij">
-    <button id="alarm-knop" class="knop rood">🔔 Laat de alarmbel gaan</button>
+    <button id="lamp-start" class="knop">Start ➜</button>
   </div>
-  <p id="lamp-tekst" class="uitkomst"></p>
+  <p id="lamp-tekst" class="uitkomst">Jij bent de baas: jij kiest waar de lamp schijnt.</p>
   <div class="drie">
     <div class="kaart"><h2>🔦 De zaklamp</h2><p>Je aandacht is een zaklamp. Waar hij schijnt, zie en onthoud je het goed. De rest blijft donker.</p></div>
     <div class="kaart"><h2>👑 De baas</h2><p>Voor in je hoofd, achter je voorhoofd, zit de baas. Die kiest waar de lamp schijnt en houdt hem daar. Dit deel van je brein groeit nog door tot je volwassen bent.</p></div>

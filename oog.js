@@ -93,6 +93,7 @@
       webgazer.applyKalmanFilter(true);
       webgazer.setRegression('ridge').setGazeListener(opKijk);
       await webgazer.begin();
+      webgazer.removeMouseEventListeners();
       naarMenu();
     } catch (fout) {
       $('status').textContent = `Het lukt niet: ${fout && fout.message ? fout.message : fout}. Staat de camera aan in de browser?`;
@@ -116,6 +117,8 @@
       let n = 0;
       el.addEventListener('click', () => {
         if (n >= kliks) return;
+        const vak = el.getBoundingClientRect();
+        webgazer.recordScreenPosition(vak.left + vak.width / 2, vak.top + vak.height / 2, 'click');
         n++;
         el.textContent = kliks - n || '✓';
         if (n < kliks) return;

@@ -1,24 +1,39 @@
 (() => {
   const PLAATJES = {
-    steen: { bestand: '01.jpg', emoji: '🪨', naam: 'steen' },
-    puppy: { bestand: '02.jpg', emoji: '🐶', naam: 'puppy' },
-    kom: { bestand: '03.jpg', emoji: '🥣', naam: 'lege kom' },
-    ijsje: { bestand: '04.jpg', emoji: '🍦', naam: 'ijsje' },
-    muur: { bestand: '05.jpg', emoji: '🧱', naam: 'muur' },
-    vuurwerk: { bestand: '06.jpg', emoji: '🎆', naam: 'vuurwerk' },
-    stoel: { bestand: '07.jpg', emoji: '🪑', naam: 'stoel' },
-    robot: { bestand: '08.jpg', emoji: '🤖', naam: 'robotgezicht' },
-    sok: { bestand: '09.jpg', emoji: '🧦', naam: 'sok' },
-    controller: { bestand: '10.jpg', emoji: '🎮', naam: 'spelcontroller' },
-    potlood: { bestand: '11.jpg', emoji: '✏️', naam: 'potlood' },
-    telefoon: { bestand: '12.jpg', emoji: '📱', naam: 'telefoon' },
-    katje: { bestand: '13.jpg', emoji: '🐱', naam: 'katje' },
-    pizza: { bestand: '14.jpg', emoji: '🍕', naam: 'pizza' }
+    steen: { bestand: 'plaatjes/01.jpg', emoji: '🪨', naam: 'steen' },
+    puppy: { bestand: 'plaatjes/02.jpg', emoji: '🐶', naam: 'puppy' },
+    kom: { bestand: 'plaatjes/03.jpg', emoji: '🥣', naam: 'lege kom' },
+    ijsje: { bestand: 'plaatjes/04.jpg', emoji: '🍦', naam: 'ijsje' },
+    muur: { bestand: 'plaatjes/05.jpg', emoji: '🧱', naam: 'muur' },
+    vuurwerk: { bestand: 'plaatjes/06.jpg', emoji: '🎆', naam: 'vuurwerk' },
+    stoel: { bestand: 'plaatjes/07.jpg', emoji: '🪑', naam: 'stoel' },
+    robot: { bestand: 'plaatjes/08.jpg', emoji: '🤖', naam: 'robotgezicht' },
+    sok: { bestand: 'plaatjes/09.jpg', emoji: '🧦', naam: 'sok' },
+    controller: { bestand: 'plaatjes/10.jpg', emoji: '🎮', naam: 'spelcontroller' },
+    potlood: { bestand: 'plaatjes/11.jpg', emoji: '✏️', naam: 'potlood' },
+    telefoon: { bestand: 'plaatjes/12.jpg', emoji: '📱', naam: 'telefoon' },
+    katje: { bestand: 'plaatjes/13.jpg', emoji: '🐱', naam: 'katje' },
+    pizza: { bestand: 'plaatjes/14.jpg', emoji: '🍕', naam: 'pizza' },
+    telSpel: { bestand: 'plaatjes/t1.jpg', emoji: '📱', naam: 'telefoon met spel' },
+    telFilm: { bestand: 'plaatjes/merk/t2.jpg', emoji: '📱', naam: 'telefoon met filmpjes' },
+    telChat: { bestand: 'plaatjes/t3.jpg', emoji: '📱', naam: 'telefoon met chat' },
+    telApps: { bestand: 'plaatjes/merk/t4.jpg', emoji: '📱', naam: 'telefoon met apps' },
+    telUit: { bestand: 'plaatjes/t5.jpg', emoji: '📴', naam: 'telefoon die uit staat' },
+    rekenmachine: { bestand: 'plaatjes/t6.jpg', emoji: '🧮', naam: 'rekenmachine' },
+    boek: { bestand: 'plaatjes/t7.jpg', emoji: '📘', naam: 'schoolboek' },
+    schrift: { bestand: 'plaatjes/t8.jpg', emoji: '📓', naam: 'schrift' },
+    roblox: { bestand: 'plaatjes/merk/roblox.jpg', emoji: '🟦', naam: 'Roblox' },
+    fortnite: { bestand: 'plaatjes/merk/fortnite.jpg', emoji: '🪂', naam: 'Fortnite' },
+    minecraft: { bestand: 'plaatjes/merk/minecraft.jpg', emoji: '🟩', naam: 'Minecraft' },
+    youtube: { bestand: 'plaatjes/merk/youtube.jpg', emoji: '▶️', naam: 'YouTube' }
   };
   const DUELS = [
     ['steen', 'puppy'], ['kom', 'ijsje'], ['muur', 'vuurwerk'], ['stoel', 'robot'],
-    ['sok', 'controller'], ['potlood', 'telefoon'], ['puppy', 'pizza'], ['katje', 'controller']
+    ['sok', 'controller'], ['potlood', 'telefoon'], ['puppy', 'pizza'], ['katje', 'controller'],
+    ['telUit', 'telSpel'], ['boek', 'telFilm'], ['schrift', 'telChat'], ['rekenmachine', 'telApps'],
+    ['rekenmachine', 'roblox'], ['boek', 'youtube'], ['schrift', 'minecraft'], ['minecraft', 'fortnite'], ['roblox', 'youtube']
   ];
+  const GROEPEN = [['Saai of leuk?', 0], ['Telefoon', 8], ['Games en apps', 12]];
   const KIJKTIJD = 6000;
   const KRUISTIJD = 1200;
   const KLIKS = 5;
@@ -34,7 +49,7 @@
 
   function plaatjeHtml(sleutel, klasse) {
     const p = PLAATJES[sleutel];
-    return `<img class="${klasse || ''}" src="plaatjes/${p.bestand}" alt="${p.naam}" data-emoji="${p.emoji}">`;
+    return `<img class="${klasse || ''}" src="${p.bestand}" alt="${p.naam}" data-emoji="${p.emoji}">`;
   }
 
   function vangOntbrekend(wortel, noodKlasse) {
@@ -121,6 +136,12 @@
   function bouwMenu() {
     const lijst = $('duels');
     DUELS.forEach(([a, b], i) => {
+      const groep = GROEPEN.find((g) => g[1] === i);
+      if (groep) {
+        const kop = document.createElement('h2');
+        kop.textContent = groep[0];
+        lijst.appendChild(kop);
+      }
       const knop = document.createElement('button');
       knop.className = 'duel-knop';
       knop.dataset.i = i;

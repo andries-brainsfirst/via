@@ -32,7 +32,7 @@
     return a;
   };
 
-  const staat = { groep: null, gekozen: [], eigen: { emoji: null, beweging: null }, trials: [], index: 0, oefenen: false, huidige: null, resultaten: [] };
+  const staat = { groep: null, gekozen: [], eigen: { emoji: null, beweging: null }, trials: [], index: 0, oefenen: false, huidige: null, resultaten: [], rondes: [] };
 
   function toon(id) {
     document.querySelectorAll('.scherm').forEach((s) => s.classList.toggle('actief', s.id === id));
@@ -247,6 +247,7 @@
       return { conditie: c, emoji: info.emoji, naam: info.naam, tijd: goede.length >= 3 ? mediaan(goede) : null, fouten: alle.length - goede.length, aantal: alle.length };
     });
     const uitslag = { groep: staat.groep, regels };
+    staat.rondes.push(uitslag);
     try { localStorage.setItem(OPSLAG, JSON.stringify(uitslag)); } catch (e) { void e; }
     return uitslag;
   }
@@ -272,6 +273,12 @@
         : 'Jij liet je niet afleiden! 💪';
     }
     $('conclusie').textContent = tekst;
+    const nr = staat.rondes.indexOf(uitslag);
+    $('uitslag-titel').textContent = nr >= 0 ? `Jouw uitslag: ronde ${nr + 1}` : 'Jouw uitslag';
+    const eerder = nr > 0 ? staat.rondes[nr - 1] : null;
+    $('eerder').textContent = eerder
+      ? `Ronde ${nr}: ${eerder.regels.map((r) => `${r.emoji} ${r.tijd ? seconden(r.tijd) : '–'}`).join('   ')}`
+      : '';
     toon('s-uitslag');
   }
 
@@ -285,7 +292,7 @@
   bouwTegels();
 
   document.querySelectorAll('.keuze').forEach((k) => k.addEventListener('click', () => { kiesGroep(k.dataset.groep); toon('s-afleiders'); }));
-  $('naar-uitleg').addEventListener('click', () => toon('s-uitleg'));
+  $('naar-uitleg').addEventListener('click', () => (staat.rondes.length ? startBlok(false) : toon('s-uitleg')));
   $('naar-oefenen').addEventListener('click', () => startBlok(true));
   $('naar-taak').addEventListener('click', () => startBlok(false));
   $('opnieuw').addEventListener('click', () => toon(staat.groep ? 's-afleiders' : 's-groep'));

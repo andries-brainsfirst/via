@@ -38,37 +38,44 @@
   const KRUISTIJD = 1200;
   const KLIKS = 5;
   const STIPPEN = [[8, 10], [50, 10], [92, 10], [8, 50], [92, 50], [8, 90], [50, 90], [92, 90], [50, 50]];
+  const HOEKEN = [[8, 10], [92, 10], [92, 90], [8, 90]];
+  const RAAK_NAGLOED = 500;
+  const EIGEN_LIJST = 'plaatjes/eigen/lijst.json';
 
   const $ = (id) => document.getElementById(id);
   const seconden = (ms) => (ms / 1000).toFixed(1).replace('.', ',');
-  const staat = { duel: null, meting: null, gedaan: {}, laatste: null };
+  const staat = { duel: null, meting: null, gedaan: {}, kal: null, toernooi: null, gekozen: new Set(), eigenTeller: 0, eigenBekend: new Set() };
 
   function toon(id) {
     document.querySelectorAll('.scherm').forEach((s) => s.classList.toggle('actief', s.id === id));
   }
 
-  function plaatjeHtml(sleutel, klasse) {
+  function plaatjeEl(sleutel, noodKlasse) {
     const p = PLAATJES[sleutel];
-    return `<img class="${klasse || ''}" src="${p.bestand}" alt="${p.naam}" data-emoji="${p.emoji}">`;
-  }
-
-  function vangOntbrekend(wortel, noodKlasse) {
-    wortel.querySelectorAll('img').forEach((img) => {
-      img.addEventListener('error', () => {
-        const span = document.createElement('span');
-        span.className = noodKlasse;
-        span.textContent = img.dataset.emoji;
-        img.replaceWith(span);
-      });
+    const img = document.createElement('img');
+    img.alt = p.naam;
+    img.addEventListener('error', () => {
+      const span = document.createElement('span');
+      span.className = noodKlasse;
+      span.textContent = p.emoji;
+      img.replaceWith(span);
     });
+    img.src = p.bestand;
+    return img;
   }
 
   function opKijk(data) {
     if (!data) return;
-    staat.laatste = data;
+    const nu = performance.now();
+    const k = staat.kal;
+    if (k) {
+      k.stippen.forEach((s) => {
+        if (Math.hypot(data.x - s.x, data.y - s.y) <= k.straal) s.tot = nu + RAAK_NAGLOED;
+        s.el.classList.toggle('raak', nu < s.tot);
+      });
+    }
     const m = staat.meting;
     if (!m || !m.actief) return;
-    const nu = performance.now();
     const dt = Math.min(nu - m.vorige, 200);
     m.vorige = nu;
     const kant = data.x < window.innerWidth / 2 ? 'links' : 'rechts';
@@ -94,42 +101,58 @@
     }
   }
 
-  function startKalibratie() {
-    webgazer.clearData();
-    webgazer.showVideoPreview(true).showPredictionPoints(true);
+  function kalibreer(punten, kliks, tekst, video, na) {
+    webgazer.showVideoPreview(video).showPredictionPoints(true);
+    $('kal-tekst').textContent = tekst;
     const veld = $('kal-stippen');
     veld.innerHTML = '';
+    const kal = { stippen: [], straal: Math.max(90, window.innerWidth * 0.09) };
     let klaar = 0;
-    STIPPEN.forEach(([x, y]) => {
-      const stip = document.createElement('button');
-      stip.className = 'kal-stip';
-      stip.style.left = `${x}%`;
-      stip.style.top = `${y}%`;
-      let kliks = 0;
-      stip.textContent = KLIKS;
-      stip.addEventListener('click', () => {
-        if (kliks >= KLIKS) return;
-        kliks++;
-        stip.textContent = KLIKS - kliks || '✓';
-        if (kliks === KLIKS) {
-          stip.classList.add('klaar');
-          klaar++;
-          if (klaar === STIPPEN.length) setTimeout(naarMenu, 400);
+    punten.forEach(([x, y]) => {
+      const el = document.createElement('button');
+      el.className = 'kal-stip';
+      el.style.left = `${x}%`;
+      el.style.top = `${y}%`;
+      el.textContent = kliks > 1 ? kliks : '';
+      let n = 0;
+      el.addEventListener('click', () => {
+        if (n >= kliks) return;
+        n++;
+        el.textContent = kliks - n || '✓';
+        if (n < kliks) return;
+        el.classList.add('klaar');
+        klaar++;
+        if (klaar === punten.length) {
+          setTimeout(() => {
+            if (staat.kal !== kal) return;
+            staat.kal = null;
+            na();
+          }, 400);
         }
       });
-      veld.appendChild(stip);
+      veld.appendChild(el);
+      kal.stippen.push({ el, x: (x / 100) * window.innerWidth, y: (y / 100) * window.innerHeight, tot: 0 });
     });
+    staat.kal = kal;
     toon('o-kalibratie');
+  }
+
+  function startKalibratie() {
+    webgazer.clearData();
+    kalibreer(STIPPEN, KLIKS, 'Kijk naar elke stip en klik er 5 keer op. Hoofd stil houden! Wordt de stip groen? Dan volgt de camera je ogen goed. Niet groen? Klik gewoon door.', true, naarMenu);
   }
 
   function naarMenu() {
     staat.meting = null;
+    staat.kal = null;
+    staat.toernooi = null;
     webgazer.showVideoPreview(false).showPredictionPoints(true);
     document.querySelectorAll('.duel-knop').forEach((k) => k.classList.toggle('gedaan', Boolean(staat.gedaan[k.dataset.i])));
     const rijen = Object.values(staat.gedaan);
     $('overzicht').innerHTML = rijen.length
       ? `<table><tr><th>Duel</th><th>Langst gekeken naar</th><th>Eerst gekeken naar</th></tr>${rijen.map((r) => `<tr><td>${r.duel}</td><td>${r.winnaar}</td><td>${r.eerste}</td></tr>`).join('')}</table>`
       : '';
+    laadEigenLijst();
     toon('o-menu');
   }
 
@@ -145,11 +168,106 @@
       const knop = document.createElement('button');
       knop.className = 'duel-knop';
       knop.dataset.i = i;
-      knop.innerHTML = `<div class="mini">${plaatjeHtml(a)}${plaatjeHtml(b)}</div>${PLAATJES[a].naam} of ${PLAATJES[b].naam}`;
-      knop.addEventListener('click', () => startDuel(i));
+      const mini = document.createElement('div');
+      mini.className = 'mini';
+      mini.append(plaatjeEl(a, 'nood-mini'), plaatjeEl(b, 'nood-mini'));
+      knop.append(mini, `${PLAATJES[a].naam} of ${PLAATJES[b].naam}`);
+      knop.addEventListener('click', () => speel({ soort: 'vast', i }, DUELS[i]));
       lijst.appendChild(knop);
     });
-    vangOntbrekend(lijst, 'nood-mini');
+    Object.keys(PLAATJES).forEach((sleutel) => voegKandidaatToe(sleutel, false));
+  }
+
+  function werkToernooiKnopBij() {
+    const n = staat.gekozen.size;
+    $('start-toernooi').disabled = n < 2;
+    $('start-toernooi').textContent = n < 2 ? 'Kies minstens 2 plaatjes' : `Start toernooi met ${n} plaatjes ➜`;
+  }
+
+  function voegKandidaatToe(sleutel, eigen) {
+    const tegel = document.createElement('div');
+    tegel.className = 'kandidaat';
+    tegel.tabIndex = 0;
+    tegel.appendChild(plaatjeEl(sleutel, 'nood-mini'));
+    if (eigen) {
+      const naam = document.createElement('input');
+      naam.value = PLAATJES[sleutel].naam;
+      naam.setAttribute('aria-label', 'Naam van het plaatje');
+      naam.addEventListener('click', (e) => e.stopPropagation());
+      naam.addEventListener('input', () => { PLAATJES[sleutel].naam = naam.value.trim() || 'eigen plaatje'; });
+      tegel.appendChild(naam);
+    } else {
+      const naam = document.createElement('span');
+      naam.textContent = PLAATJES[sleutel].naam;
+      tegel.appendChild(naam);
+    }
+    const wissel = () => {
+      const aan = !staat.gekozen.has(sleutel);
+      if (aan) staat.gekozen.add(sleutel); else staat.gekozen.delete(sleutel);
+      tegel.classList.toggle('gekozen', aan);
+      werkToernooiKnopBij();
+    };
+    tegel.addEventListener('click', wissel);
+    const lijst = $('kandidaten');
+    if (eigen) {
+      lijst.prepend(tegel);
+      wissel();
+    } else {
+      lijst.appendChild(tegel);
+    }
+  }
+
+  function voegEigenToe(bron, naam) {
+    staat.eigenTeller++;
+    const sleutel = `eigen${staat.eigenTeller}`;
+    PLAATJES[sleutel] = { bestand: bron, emoji: '🖼️', naam: naam || `eigen plaatje ${staat.eigenTeller}` };
+    voegKandidaatToe(sleutel, true);
+  }
+
+  function voegBestandenToe(bestanden) {
+    let aantal = 0;
+    Array.from(bestanden || []).forEach((b) => {
+      if (!b.type.startsWith('image/')) return;
+      voegEigenToe(URL.createObjectURL(b), b.name && !/^image\.\w+$/.test(b.name) ? b.name.replace(/\.\w+$/, '') : '');
+      aantal++;
+    });
+    return aantal;
+  }
+
+  function adresUit(overdracht) {
+    const html = overdracht.getData('text/html');
+    const gevonden = html && html.match(/<img[^>]+src="([^"]+)"/i);
+    const tekst = gevonden ? gevonden[1].replace(/&amp;/g, '&') : (overdracht.getData('text/uri-list') || overdracht.getData('text/plain') || '').trim().split('\n')[0];
+    return /^(https?:|data:image\/)/.test(tekst) ? tekst : '';
+  }
+
+  function opOverdracht(e, overdracht) {
+    if (!$('o-menu').classList.contains('actief') || !overdracht) return;
+    if (e.type === 'paste' && e.target instanceof HTMLInputElement) return;
+    if (voegBestandenToe(overdracht.files)) {
+      e.preventDefault();
+      return;
+    }
+    const adres = adresUit(overdracht);
+    if (adres) {
+      e.preventDefault();
+      voegEigenToe(adres, '');
+    }
+  }
+
+  async function laadEigenLijst() {
+    try {
+      const antwoord = await fetch(EIGEN_LIJST, { cache: 'no-store' });
+      if (!antwoord.ok) return;
+      const lijst = await antwoord.json();
+      lijst.forEach((p) => {
+        if (!p || !p.bestand || staat.eigenBekend.has(p.bestand)) return;
+        staat.eigenBekend.add(p.bestand);
+        voegEigenToe(`plaatjes/eigen/${p.bestand}`, p.naam);
+      });
+    } catch (fout) {
+      return;
+    }
   }
 
   function startVrij() {
@@ -166,15 +284,23 @@
     toon('o-vrij');
   }
 
-  function startDuel(i) {
-    const paar = DUELS[i].slice();
-    if (Math.random() < 0.5) paar.reverse();
-    staat.duel = { i, links: paar[0], rechts: paar[1] };
+  function speel(bron, paar) {
+    const kanten = paar.slice();
+    if (Math.random() < 0.5) kanten.reverse();
+    staat.duel = { bron, paar, links: kanten[0], rechts: kanten[1] };
+    if ($('kort-instellen').checked) {
+      kalibreer(HOEKEN, 1, 'Even bijstellen: kijk naar elke hoek en klik één keer op de stip. Groen is goed, maar doorklikken mag altijd.', false, toonDuel);
+    } else {
+      toonDuel();
+    }
+  }
+
+  function toonDuel() {
+    const d = staat.duel;
     const links = $('helft-links');
     const rechts = $('helft-rechts');
-    links.innerHTML = plaatjeHtml(paar[0]);
-    rechts.innerHTML = plaatjeHtml(paar[1]);
-    vangOntbrekend($('duel-veld'), 'nood');
+    links.replaceChildren(plaatjeEl(d.links, 'nood'));
+    rechts.replaceChildren(plaatjeEl(d.rechts, 'nood'));
     links.style.visibility = 'hidden';
     rechts.style.visibility = 'hidden';
     $('kruis').style.display = 'block';
@@ -185,18 +311,19 @@
     webgazer.showVideoPreview(false).showPredictionPoints($('stip-tonen').checked);
     toon('o-duel');
     setTimeout(() => {
+      if (staat.duel !== d) return;
       $('kruis').style.display = 'none';
       links.style.visibility = 'visible';
       rechts.style.visibility = 'visible';
       const nu = performance.now();
-      staat.meting = { actief: true, start: nu, vorige: nu, links: 0, rechts: 0, eerste: null, punten: [] };
-      setTimeout(eindeDuel, KIJKTIJD);
+      const meting = { actief: true, start: nu, vorige: nu, links: 0, rechts: 0, eerste: null, punten: [] };
+      staat.meting = meting;
+      setTimeout(() => eindeDuel(meting), KIJKTIJD);
     }, KRUISTIJD);
   }
 
-  function eindeDuel() {
-    const m = staat.meting;
-    if (!m || !m.actief) return;
+  function eindeDuel(m) {
+    if (staat.meting !== m || !m.actief) return;
     m.actief = false;
     const d = staat.duel;
     const ctx = $('sporen').getContext('2d');
@@ -214,21 +341,90 @@
     $('balk-links').style.width = totaal ? `${(m.links / totaal) * 100}%` : '50%';
     $('balk-rechts').style.width = totaal ? `${(m.rechts / totaal) * 100}%` : '50%';
     let tekst = 'Geen ogen gevonden. Stel de camera opnieuw in.';
+    let knop = 'Volgende ➜';
+    const t = staat.toernooi;
     if (totaal) {
-      const winnaar = m.links >= m.rechts ? naamL : naamR;
+      const winnaarSleutel = m.links >= m.rechts ? d.links : d.rechts;
+      const winnaar = PLAATJES[winnaarSleutel].naam;
       const eerste = m.eerste ? (m.eerste === 'links' ? naamL : naamR) : 'onbekend';
       tekst = `Het langst gekeken naar: ${winnaar}. Eerst gekeken naar: ${eerste}.`;
-      staat.gedaan[d.i] = { duel: `${PLAATJES[DUELS[d.i][0]].naam} of ${PLAATJES[DUELS[d.i][1]].naam}`, winnaar, eerste };
+      if (d.bron.soort === 'vast') {
+        staat.gedaan[d.bron.i] = { duel: `${PLAATJES[d.paar[0]].naam} of ${PLAATJES[d.paar[1]].naam}`, winnaar, eerste };
+      } else {
+        const verliezer = winnaarSleutel === d.links ? d.rechts : d.links;
+        t.partijen.push({ winnaar: winnaarSleutel, verliezer, tijdWinnaar: Math.max(m.links, m.rechts), tijdVerliezer: Math.min(m.links, m.rechts) });
+        t.kampioen = winnaarSleutel;
+        t.volgende++;
+        const over = t.rij.length - t.volgende;
+        tekst = over ? `${winnaar} wint en blijft staan. Nog ${over} ${over === 1 ? 'uitdager' : 'uitdagers'}.` : `${winnaar} wint de laatste partij!`;
+        knop = over ? 'Volgende partij ➜' : 'Naar de winnaar 🏆';
+      }
+    } else if (d.bron.soort === 'toernooi') {
+      knop = 'Partij opnieuw ➜';
     }
     $('duel-tekst').textContent = tekst;
+    $('volgend-duel').textContent = knop;
     $('duel-uitslag').classList.remove('verborgen');
     webgazer.showPredictionPoints(false);
   }
 
+  function startToernooi() {
+    const rij = Array.from(staat.gekozen);
+    for (let i = rij.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rij[i], rij[j]] = [rij[j], rij[i]];
+    }
+    staat.toernooi = { rij, kampioen: rij[0], volgende: 1, partijen: [] };
+    speelPartij();
+  }
+
+  function speelPartij() {
+    const t = staat.toernooi;
+    speel({ soort: 'toernooi' }, [t.kampioen, t.rij[t.volgende]]);
+  }
+
+  function toonWinnaar() {
+    const t = staat.toernooi;
+    $('winnaar-plaatje').replaceChildren(plaatjeEl(t.kampioen, 'nood'));
+    $('winnaar-naam').textContent = `${PLAATJES[t.kampioen].naam} is het meest onweerstaanbaar!`;
+    const lijst = $('winnaar-partijen');
+    lijst.replaceChildren();
+    t.partijen.forEach((p, i) => {
+      const regel = document.createElement('li');
+      regel.textContent = `Partij ${i + 1}: ${PLAATJES[p.winnaar].naam} (${seconden(p.tijdWinnaar)} s) wint van ${PLAATJES[p.verliezer].naam} (${seconden(p.tijdVerliezer)} s)`;
+      lijst.appendChild(regel);
+    });
+    webgazer.showPredictionPoints(true);
+    toon('o-winnaar');
+  }
+
+  function volgende() {
+    const d = staat.duel;
+    if (d.bron.soort === 'vast') {
+      const i = (d.bron.i + 1) % DUELS.length;
+      speel({ soort: 'vast', i }, DUELS[i]);
+      return;
+    }
+    const t = staat.toernooi;
+    if (t.volgende < t.rij.length) speelPartij(); else toonWinnaar();
+  }
+
   bouwMenu();
+  werkToernooiKnopBij();
   $('camera-aan').addEventListener('click', cameraAan);
   $('vrij').addEventListener('click', startVrij);
   $('opnieuw-kal').addEventListener('click', startKalibratie);
-  $('volgend-duel').addEventListener('click', () => startDuel((staat.duel.i + 1) % DUELS.length));
+  $('volgend-duel').addEventListener('click', volgende);
+  $('start-toernooi').addEventListener('click', startToernooi);
+  $('eigen-bestand').addEventListener('change', (e) => {
+    voegBestandenToe(e.target.files);
+    e.target.value = '';
+  });
+  document.addEventListener('paste', (e) => opOverdracht(e, e.clipboardData));
+  document.addEventListener('dragover', (e) => e.preventDefault());
+  document.addEventListener('drop', (e) => {
+    e.preventDefault();
+    opOverdracht(e, e.dataTransfer);
+  });
   document.querySelectorAll('.terug').forEach((k) => k.addEventListener('click', naarMenu));
 })();

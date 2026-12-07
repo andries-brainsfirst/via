@@ -18,7 +18,19 @@ button { font: inherit; cursor: pointer; }
 
 .kal-tekst { position: absolute; top: 38%; left: 50%; transform: translateX(-50%); width: 60%; font-size: 26px; z-index: 5; pointer-events: none; }
 .kal-stip { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 4px solid #12324a; background: #ffd43b; z-index: 100000; padding: 0; font-size: 16px; font-weight: 700; color: #12324a; }
-.kal-stip.klaar { background: #2f9e44; border-color: #2f9e44; color: #fff; }
+.kal-stip.raak { background: #2f9e44; border-color: #2f9e44; color: #fff; box-shadow: 0 0 0 10px rgba(47, 158, 68, 0.3); }
+.kal-stip.klaar { opacity: 0.45; }
+
+.toernooi { display: flex; flex-direction: column; gap: 10px; align-items: center; width: min(1000px, 100%); padding: 14px; border-radius: 18px; background: #fff8e1; border: 3px solid #ffd43b; }
+.toernooi h2 { margin: 0; font-size: 22px; }
+.kandidaten { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.kandidaat { width: 104px; padding: 5px; border: 4px solid #cfe3f0; border-radius: 12px; background: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 3px; align-items: center; font-size: 13px; font-weight: 700; }
+.kandidaat.gekozen { border-color: #f08c00; background: #fff3bf; }
+.kandidaat > img, .kandidaat > .nood-mini { width: 86px; height: 54px; border-radius: 6px; object-fit: cover; background: #eaf4fa; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+.kandidaat input { width: 100%; font: inherit; text-align: center; border: 1px solid #cfe3f0; border-radius: 6px; padding: 2px; }
+#winnaar-plaatje img { max-width: 60vw; max-height: 45vh; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+#winnaar-plaatje .nood { font-size: 180px; line-height: 1; }
+#winnaar-partijen { text-align: left; margin: 0; }
 
 .duels h2 { grid-column: 1 / -1; margin: 8px 0 0; font-size: 22px; text-align: left; }
 #o-menu { justify-content: flex-start; }

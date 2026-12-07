@@ -41,7 +41,7 @@ Jouw rol: vragen stellen en niet voorzeggen. Neem het spel niet over. Bruikbare 
 | Tijd | Wat | Hoe |
 |---|---|---|
 | 0–5 | Zelf ervaren | Geen uitleg vooraf. Speel staand twee minuten "Commando" (Simon zegt): alleen doen wat ik zeg als ik eerst "commando" zeg. Vraag daarna: wat maakte het moeilijk? Wat deed je om niet in de val te lopen? |
-| 5–15 | Eyetracker | Eén vrijwilliger, de rest kijkt mee. Eerst instellen (9 stippen), dan "Vrij kijken". De kinderen kiezen zelf twee of drie duels en voorspellen in tweetallen de winnaar. |
+| 5–15 | Eyetracker | Eén vrijwilliger, de rest kijkt mee. Eerst instellen (9 stippen), dan "Vrij kijken". Daarna het toernooi: de kinderen kiezen drie of vier plaatjes waarvan zij denken dat ze onweerstaanbaar zijn en voorspellen in tweetallen de winnaar. Zie "Het toernooi" hieronder. |
 | 15–22 | Vraag en voorspelling | Onderzoeksvraag: wat leidt het meest af? Tweetallen bedenken afleiders. Kies samen twee tegels. Elk tweetal zet een voorspelling op het vel. |
 | 22–32 | Ronde 1 | Iedereen doet de taak op de eigen Chromebook met dezelfde twee afleiders. Daarna zet elk kind stippen op het vel en vergelijkt met het maatje. |
 | 32–37 | Het brein | Nu pas de uitleg, aan de hand van wat ze zagen. Aandacht is een zaklamp. De baas in je hoofd kiest waar de lamp schijnt. De alarmbel trekt de lamp ergens anders heen. |
@@ -49,6 +49,15 @@ Jouw rol: vragen stellen en niet voorzeggen. Neem het spel niet over. Bruikbare 
 | 50–60 | Delen en meenemen | Elk tweetal vertelt één ontdekking. Wanneer is snel afgeleid zijn handig (ober, keeper, oermens) en wanneer niet (luchtverkeersleider, rekenen)? Wat ga je zelf anders doen bij je huiswerk? |
 
 Voor de middenbouw: sla zo nodig ronde 2 over en neem meer tijd voor de eyetracker en het delen.
+
+## Het toernooi
+
+- **Kiezen.** In het menu staat het gele vak "Toernooi". Tik de plaatjes aan die meedoen.
+- **Eigen plaatje erbij (internet nodig).** Zoek het plaatje in een ander tabblad, klik met rechts op "Kopieer afbeelding", ga terug naar het menu en druk ⌘V. Slepen naar het scherm of "Bestand kiezen" werkt ook. Typ de naam onder het plaatje.
+- **Via Claude.** Vraag Claude om een plaatje in `plaatjes/eigen/` te zetten. Het verschijnt zodra je terug bent in het menu. Eigen plaatjes staan alleen op jouw laptop en verdwijnen uit de pagina als je haar herlaadt (die uit `plaatjes/eigen/` komen terug).
+- **Spelen.** De winnaar blijft staan en krijgt telkens een nieuwe uitdager. Met vier plaatjes zijn dat drie partijen van ongeveer een halve minuut. Aan het eind toont het scherm de winnaar en alle partijen.
+- **Bijstellen.** Voor elke partij klikt het kind één keer op de vier hoekstippen. Een stip wordt groen als de camera de blik op die stip ziet. Niet groen? Doorklikken mag altijd. Wordt bijna niets groen, kies dan "Opnieuw instellen" in het menu. Het bijstellen kun je uitzetten met het vinkje in het menu.
+- **Eerlijk blijven.** De volgorde is geloot en elk plaatje speelt niet tegen elk ander plaatje. De winnaar is dus de winnaar van dit ene kind in deze volgorde. Vraag de kinderen hoe je het eerlijker zou maken.
 
 ## Wat de bronnen zeggen over aandacht in de klas
 
@@ -96,4 +105,4 @@ Geen van deze artikelen heeft een les als deze getest. De les past de algemene p
 
 ## Niet getest
 
-De taak is alleen getest in een browser op de MacBook. Het schoolnetwerk en de Chromebooks zijn niet getest, en de eyetracker is niet met een camera getest.
+De taak is alleen getest in een browser op de MacBook. Het schoolnetwerk en de Chromebooks zijn niet getest. Het toernooi, het bijstellen en de groene stippen zijn getest met een nagebootste blik en niet met de camera.

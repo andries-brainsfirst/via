@@ -78,7 +78,7 @@ Uit het notebook "Active Youth", samengevat via NotebookLM. Gebruik dit als acht
 ## Deel 1: Zoek de T
 
 - Tussen de L-en staat één T. Staat de T links van de streep, dan druk je ←, anders →.
-- Drie rondes: **kleur** (rode T tussen zwarte L-en, alles gedraaid), **scheef** (zwarte T 15 graden gedraaid tussen rechte L-en) en **zoeken** (alles zwart en alles gedraaid). Gedraaid betekent hier een kwartslag, een halve slag of driekwart.
+- Drie rondes: **kleur** (rode T tussen zwarte L-en, alles gedraaid), **scheef** (zwarte T 15 graden gedraaid tussen rechte L-en) en **zoeken** (alles zwart en alles gedraaid). Gedraaid betekent hier: elke letter krijgt een willekeurige hoek.
 - In elke ronde staan er soms weinig en soms veel letters: 6 en 16 in de middenbouw, 8 en 24 in de bovenbouw. De eerste twee per ronde zijn oefening en tellen niet mee.
 - De uitslag toont per ronde de middelste tijd bij weinig en bij veel letters, en hoeveel de extra letters kostten.
 - Wat je mag verwachten: bij kleur maakt het aantal letters weinig uit, bij zoeken wel. Met vijf of zes metingen per balk kan dat bij een enkel kind anders uitvallen. De scheve T is een gok: 15 graden is een klein verschil.

@@ -15,7 +15,59 @@
     <button class="keuze" data-groep="m"><span class="emoji">🐠</span>Middenbouw</button>
     <button class="keuze" data-groep="b"><span class="emoji">🦈</span>Bovenbouw</button>
   </div>
-  <button id="vorige" class="link verborgen">Vorige uitslag bekijken</button>
+  <button id="vorige" class="link verborgen">Vorige uitslag van het visje bekijken</button>
+  <a class="link" href="les.html">🧠 Hoe werkt aandacht?</a>
+</section>
+
+<section id="s-menu" class="scherm">
+  <h1>Wat gaan we doen?</h1>
+  <div class="rij">
+    <button class="keuze" id="naar-letters"><span class="emoji">🔤</span>Deel 1<br>Zoek de T</button>
+    <button class="keuze" id="naar-visje"><span class="emoji">🐟</span>Deel 2<br>Zoek het visje</button>
+    <a class="keuze" href="les.html"><span class="emoji">🧠</span>Hoe werkt<br>aandacht?</a>
+  </div>
+</section>
+
+<section id="t-uitleg" class="scherm">
+  <h1>🔤 Zoek de T</h1>
+  <div id="t-voorbeeld" class="t-voorbeeld"></div>
+  <p class="groot">Tussen de L-en staat één <b>T</b>. Zoek hem!</p>
+  <p class="groot">Staat de T links van de streep? Druk <kbd>←</kbd><br>Rechts van de streep? Druk <kbd>→</kbd></p>
+  <p class="groot">Er komen 3 rondes. Wees <b>snel</b> en <b>goed</b>.</p>
+  <button id="t-start" class="start">Start ➜</button>
+</section>
+
+<section id="t-blok" class="scherm">
+  <h1 id="t-blok-titel"></h1>
+  <p id="t-blok-tekst" class="groot"></p>
+  <div id="t-blok-plaatje" class="t-plaatje"></div>
+  <p class="zacht">De eerste twee zijn om te oefenen. Soms staan er weinig letters, soms veel.</p>
+  <button id="t-blok-start" class="start">Start ➜</button>
+</section>
+
+<section id="t-taak" class="scherm taak">
+  <div id="t-veld" class="veld">
+    <div class="streep"></div>
+    <div id="t-letters"></div>
+    <div id="t-wacht" class="wacht">•</div>
+  </div>
+  <div class="balk">
+    <button id="t-knop-links" class="pijl" aria-label="links">←</button>
+    <div class="voortgang"><div id="t-voortgang-vulling" class="voortgang-vulling"></div></div>
+    <button id="t-knop-rechts" class="pijl" aria-label="rechts">→</button>
+  </div>
+</section>
+
+<section id="t-uitslag" class="scherm">
+  <h1>Jouw uitslag: zoek de T</h1>
+  <p class="zacht">Zo lang deed je over één T. Hoe langer de balk, hoe langzamer.</p>
+  <div id="t-uitslag-regels" class="uitslag"></div>
+  <p id="t-conclusie" class="groot"></p>
+  <p class="groot">Bij welke ronde maakt het aantal letters het meest uit? Hoe zou dat komen?</p>
+  <div class="rij">
+    <button class="start naar-menu">Verder ➜</button>
+    <button id="t-opnieuw" class="start grijs">Nog een keer</button>
+  </div>
 </section>
 
 <section id="s-afleiders" class="scherm">
@@ -52,11 +104,11 @@
     <div id="laag-achter"></div>
     <div id="laag-items"></div>
     <div id="laag-voor"></div>
-    <div id="wacht">•</div>
+    <div id="wacht" class="wacht">•</div>
   </div>
-  <div id="balk">
+  <div class="balk">
     <button id="knop-links" class="pijl" aria-label="links">←</button>
-    <div id="voortgang"><div id="voortgang-vulling"></div></div>
+    <div class="voortgang"><div id="voortgang-vulling" class="voortgang-vulling"></div></div>
     <button id="knop-rechts" class="pijl" aria-label="rechts">→</button>
   </div>
 </section>
@@ -64,13 +116,18 @@
 <section id="s-uitslag" class="scherm">
   <h1 id="uitslag-titel">Jouw uitslag</h1>
   <p class="zacht">Zo lang deed je over één visje. Hoe langer de balk, hoe langzamer.</p>
-  <div id="uitslag"></div>
+  <div id="uitslag" class="uitslag"></div>
   <p id="conclusie" class="groot"></p>
   <p id="eerder" class="groot"></p>
   <p class="zacht">Zet je tijden op het grote vel.</p>
-  <button id="opnieuw" class="start">Nieuwe ronde ➜</button>
+  <div class="rij">
+    <button id="opnieuw" class="start">Nieuwe ronde ➜</button>
+    <button class="start grijs naar-menu">Menu</button>
+  </div>
 </section>
 
+<script src="tl.js"></script>
 <script src="taak.js"></script>
+<script src="zoekt.js"></script>
 </body>
 </html>

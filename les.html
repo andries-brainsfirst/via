@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe werkt aandacht?</title>
+<link rel="stylesheet" href="les.css">
+</head>
+<body>
+
+<main id="dias">
+
+<section class="dia" data-titel="Start">
+  <p class="nummer">Vandaag zijn jullie onderzoekers</p>
+  <h1>🧠 Hoe makkelijk raak je afgeleid?</h1>
+  <p class="groot">We gaan dat zelf uitzoeken, met proefjes waarin jij meedoet.</p>
+  <div class="kaart">
+    <h2>Eerst een spel: Commando</h2>
+    <p>Doe alleen wat er gezegd wordt als je eerst het woord <b>commando</b> hoort.</p>
+    <p>"Commando: handen op je hoofd" → doen!<br>"Handen op je knieën" → niet doen!</p>
+  </div>
+  <div class="praat"><b>💬 Praat erover</b>Wat maakte het moeilijk? Wat deed je om niet in de val te lopen?</div>
+</section>
+
+<section class="dia" data-titel="Kijken en opletten">
+  <p class="nummer">Ontdekking 1</p>
+  <h1>👀 Kijken is nog geen opletten</h1>
+  <p class="groot">Kijk naar het kruisje en kijk niet weg. Druk op de knop. Welk plaatje flitste er aan de zijkant?</p>
+  <div id="flits-veld" class="proefveld donker">
+    <span class="kruis">+</span>
+    <span id="flits-plaatje" class="flitser"></span>
+  </div>
+  <div class="rij">
+    <button id="flits-knop" class="knop">Flits! ⚡</button>
+    <div id="flits-keuzes" class="rij verborgen"></div>
+  </div>
+  <p id="flits-tekst" class="uitkomst"></p>
+  <div class="kaart">
+    <p>Je ogen keken naar het kruisje en toch zag je het plaatje. Je aandacht kan dus ergens anders zijn dan je ogen.</p>
+    <p>Dat ken je wel: je kijkt naar de juf of meester, maar je luistert naar wat er achter je wordt gefluisterd.</p>
+  </div>
+  <div class="praat"><b>💬 Praat erover</b>Wanneer keek jij ergens naar terwijl je aandacht ergens anders was?</div>
+</section>
+
+<section class="dia" data-titel="Eruit springen">
+  <p class="nummer">Ontdekking 2</p>
+  <h1>🔴 Sommige dingen springen eruit</h1>
+  <p class="groot">Klik zo snel als je kunt op de <b>T</b>.</p>
+  <div class="rij klein">
+    <span>Soort:</span>
+    <button class="kies soort aan" data-soort="kleur">🔴 Kleur</button>
+    <button class="kies soort" data-soort="stand">↗️ Scheef</button>
+    <button class="kies soort" data-soort="zoeken">🔍 Zoeken</button>
+    <span>Letters:</span>
+    <button class="kies aantal" data-aantal="6">6</button>
+    <button class="kies aantal aan" data-aantal="20">20</button>
+    <button class="kies aantal" data-aantal="50">50</button>
+  </div>
+  <div id="pop-veld" class="proefveld"></div>
+  <p id="pop-tekst" class="uitkomst">Kies een soort en klik op de T.</p>
+  <details class="kaart">
+    <summary>Hoe zit dat?</summary>
+    <p>Kleur ziet je brein overal tegelijk. De rode T springt eruit, ook tussen 50 letters. Dat heet <b>pop-out</b>. Je hoeft er niets voor te doen.</p>
+    <p>Een T en een L zijn van dezelfde streepjes gemaakt. Staan ze allemaal gedraaid, dan springt er niets uit. Je moet je aandacht van letter naar letter sturen. Hoe meer letters, hoe langer het duurt.</p>
+    <p>Een scheve T tussen rechte L-en zit ertussenin: die valt meestal snel op.</p>
+  </details>
+  <a class="knop" href="index.html">Doe de proef: Deel 1, Zoek de T ➜</a>
+  <div class="praat"><b>💬 Praat erover</b>Wat springt eruit in dit lokaal? En op je telefoon? Waarom zijn meldingen rood?</div>
+</section>
+
+<section class="dia" data-titel="Waar kijk je?">
+  <p class="nummer">Ontdekking 3</p>
+  <h1>📷 Waar gaan je ogen heen?</h1>
+  <p class="groot">Een camera kan zien waar je kijkt. Dat heet een <b>eyetracker</b>.</p>
+  <div class="kaart">
+    <p>De computer zoekt je ogen in het camerabeeld. Eerst kijk je naar stippen op het scherm. Zo leert hij welke stand van je ogen bij welke plek hoort.</p>
+    <p>Daarna zetten we twee plaatjes naast elkaar. Naar welk plaatje kijk je het eerst? En naar welk het langst?</p>
+  </div>
+  <a class="knop" href="oog.html">Open de eyetracker ➜</a>
+  <p class="klein-tekst">De eyetracker heeft een camera nodig. Het beeld blijft op jouw computer en wordt niet opgeslagen of verstuurd.</p>
+  <div class="praat"><b>💬 Praat erover</b>Welk plaatje wint er, denk je? Kun je met je ogen bij het saaie plaatje blijven als je dat wilt?</div>
+</section>
+
+<section class="dia" data-titel="Het brein">
+  <p class="nummer">Hoe werkt het?</p>
+  <h1>🔦 De zaklamp, de baas en de alarmbel</h1>
+  <p class="groot">Beweeg over het donkere vlak. Probeer de lamp op het boek te houden.</p>
+  <div id="lamp-veld" class="proefveld lamp">
+    <span style="left:14%;top:30%">📚</span>
+    <span style="left:40%;top:68%">🍕</span>
+    <span style="left:60%;top:26%">⚽</span>
+    <span id="lamp-telefoon" style="left:84%;top:62%">📱</span>
+    <span style="left:28%;top:78%">🐶</span>
+    <span style="left:76%;top:20%">🎮</span>
+    <div id="lamp-donker" class="lamp-donker"></div>
+  </div>
+  <div class="rij">
+    <button id="alarm-knop" class="knop rood">🔔 Laat de alarmbel gaan</button>
+  </div>
+  <p id="lamp-tekst" class="uitkomst"></p>
+  <div class="drie">
+    <div class="kaart"><h2>🔦 De zaklamp</h2><p>Je aandacht is een zaklamp. Waar hij schijnt, zie en onthoud je het goed. De rest blijft donker.</p></div>
+    <div class="kaart"><h2>👑 De baas</h2><p>Voor in je hoofd, achter je voorhoofd, zit de baas. Die kiest waar de lamp schijnt en houdt hem daar. Dit deel van je brein groeit nog door tot je volwassen bent.</p></div>
+    <div class="kaart"><h2>🔔 De alarmbel</h2><p>Je brein let de hele tijd op of er iets nieuws gebeurt: iets dat beweegt, flitst of piept. Dan gaat de alarmbel en springt de lamp erheen, ook als de baas dat niet wil.</p></div>
+  </div>
+  <div class="praat"><b>💬 Praat erover</b>Wie won er bij jou in de proef: de baas of de alarmbel? Wanneer wint de alarmbel bij jou thuis?</div>
+</section>
+
+<section class="dia" data-titel="Onderzoek doen">
+  <p class="nummer">Zo werkt een onderzoeker</p>
+  <h1>🔬 Van vraag naar antwoord</h1>
+  <p class="groot">Tik op een stap.</p>
+  <div id="stappen" class="stappen"></div>
+  <div id="stap-tekst" class="kaart stap-tekst"></div>
+  <a class="knop" href="index.html">Doe de proef: Deel 2, Zoek het visje ➜</a>
+  <div class="praat"><b>💬 Praat erover</b>Klopte jullie voorspelling? Wat zou je veranderen om het zeker te weten?</div>
+</section>
+
+<section class="dia" data-titel="Handig of lastig?">
+  <p class="nummer">Nadenken</p>
+  <h1>⚖️ Afgeleid zijn: handig of lastig?</h1>
+  <p class="groot">Snel afgeleid zijn is niet altijd slecht. Wat denk jij?</p>
+  <div id="kaarten" class="kaarten"></div>
+  <div class="praat"><b>💬 Praat erover</b>Wanneer is het voor jou handig dat je snel iets opmerkt?</div>
+</section>
+
+<section class="dia" data-titel="Trucs">
+  <p class="nummer">Voor thuis</p>
+  <h1>🧰 Help de baas in je hoofd</h1>
+  <p class="groot">Je kunt de alarmbel niet uitzetten. Je kunt hem wel minder vaak laten afgaan.</p>
+  <ul class="trucs">
+    <li><span>📵</span><div><b>Telefoon uit het zicht.</b> Leg hem in een andere kamer als je iets moeilijks doet.</div></li>
+    <li><span>🧹</span><div><b>Lege tafel.</b> Alleen wat je nodig hebt.</div></li>
+    <li><span>🗣️</span><div><b>Zeg zachtjes wat je doet.</b> "Eerst som 3, dan som 4."</div></li>
+    <li><span>⏱️</span><div><b>Check jezelf.</b> Vraag af en toe: ben ik nog bezig met wat ik wilde doen?</div></li>
+  </ul>
+  <div class="rij">
+    <a class="knop" href="index.html">Nog een keer de proeven doen ➜</a>
+  </div>
+  <p class="klein-tekst">Voor ouders en leerkrachten: deze pagina's slaan niets op en versturen niets. De uitslag staat alleen op het eigen apparaat.</p>
+  <div class="praat"><b>💬 Praat erover</b>Welke truc ga jij proberen? Bedenk er zelf nog een.</div>
+</section>
+
+</main>
+
+<nav id="balk">
+  <button id="vorige" aria-label="vorige">◀</button>
+  <div id="bolletjes"></div>
+  <button id="volgende" aria-label="volgende">▶</button>
+</nav>
+
+<script src="tl.js"></script>
+<script src="les.js"></script>
+</body>
+</html>

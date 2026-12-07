@@ -284,6 +284,7 @@
 
   function kiesGroep(g) {
     staat.groep = g;
+    document.body.dataset.groep = g;
     $('uitleg-vis').innerHTML = `
       <div class="kant"><div class="item links" style="position:static;transform:none">${visSvg(120, '#f76707')}</div><kbd>←</kbd></div>
       <div class="kant"><div class="item" style="position:static;transform:none">${visSvg(120, '#f76707')}</div><kbd>→</kbd></div>`;
@@ -291,7 +292,9 @@
 
   bouwTegels();
 
-  document.querySelectorAll('.keuze').forEach((k) => k.addEventListener('click', () => { kiesGroep(k.dataset.groep); toon('s-afleiders'); }));
+  document.querySelectorAll('.keuze[data-groep]').forEach((k) => k.addEventListener('click', () => { kiesGroep(k.dataset.groep); toon('s-menu'); }));
+  $('naar-visje').addEventListener('click', () => toon('s-afleiders'));
+  document.querySelectorAll('.naar-menu').forEach((k) => k.addEventListener('click', () => toon(staat.groep ? 's-menu' : 's-groep')));
   $('naar-uitleg').addEventListener('click', () => (staat.rondes.length ? startBlok(false) : toon('s-uitleg')));
   $('naar-oefenen').addEventListener('click', () => startBlok(true));
   $('naar-taak').addEventListener('click', () => startBlok(false));
@@ -300,6 +303,7 @@
   $('knop-rechts').addEventListener('pointerdown', (e) => { e.preventDefault(); antwoord('rechts'); });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (!staat.huidige) return;
     e.preventDefault();
     if (e.repeat) return;
     antwoord(e.key === 'ArrowLeft' ? 'links' : 'rechts');
@@ -322,7 +326,7 @@
       werkTegelsBij();
       toon('s-uitleg');
     } else {
-      toon('s-afleiders');
+      toon('s-menu');
     }
   }
 })();

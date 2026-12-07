@@ -4,7 +4,8 @@ Eén uur per groep. Middenbouw (7–9 jaar) en bovenbouw (10–12 jaar) apart.
 
 ## Links
 
-- Taak voor de Chromebooks: `https://andries-brainsfirst.github.io/via/`
+- Taken voor de Chromebooks: `https://andries-brainsfirst.github.io/via/`. Na het kiezen van de groep staat er een menu: Deel 1 (Zoek de T), Deel 2 (Zoek het visje) en de lespagina.
+- Lespagina met demo's en breinuitleg: `https://andries-brainsfirst.github.io/via/les.html`. Jouw leidraad tijdens de les, en de kinderen kunnen haar thuis nog bekijken. Bladeren met ← en →. Een dia direct openen: zet `#5` achter het adres.
 - Eyetracker op jouw MacBook: dubbelklik op `start.command` in deze map. De pagina opent dan vanzelf, mét de plaatjes van Roblox, Fortnite, Minecraft en YouTube. Die logo's staan alleen op jouw laptop.
 - Eyetracker online (zonder de logo's): `https://andries-brainsfirst.github.io/via/oog.html`
 - Zoekbladen op papier (noodplan): `https://andries-brainsfirst.github.io/via/noodplan.html`
@@ -41,12 +42,15 @@ Jouw rol: vragen stellen en niet voorzeggen. Neem het spel niet over. Bruikbare 
 | Tijd | Wat | Hoe |
 |---|---|---|
 | 0–5 | Zelf ervaren | Geen uitleg vooraf. Speel staand twee minuten "Commando" (Simon zegt): alleen doen wat ik zeg als ik eerst "commando" zeg. Vraag daarna: wat maakte het moeilijk? Wat deed je om niet in de val te lopen? |
-| 5–15 | Eyetracker | Eén vrijwilliger, de rest kijkt mee. Eerst instellen (9 stippen), dan "Vrij kijken". Daarna het toernooi: de kinderen kiezen drie of vier plaatjes waarvan zij denken dat ze onweerstaanbaar zijn en voorspellen in tweetallen de winnaar. Zie "Het toernooi" hieronder. |
-| 15–22 | Vraag en voorspelling | Onderzoeksvraag: wat leidt het meest af? Tweetallen bedenken afleiders. Kies samen twee tegels. Elk tweetal zet een voorspelling op het vel. |
-| 22–32 | Ronde 1 | Iedereen doet de taak op de eigen Chromebook met dezelfde twee afleiders. Daarna zet elk kind stippen op het vel en vergelijkt met het maatje. |
-| 32–37 | Het brein | Nu pas de uitleg, aan de hand van wat ze zagen. Aandacht is een zaklamp. De baas in je hoofd kiest waar de lamp schijnt. De alarmbel trekt de lamp ergens anders heen. |
-| 37–50 | Ronde 2 | Elk tweetal kiest zelf een verandering: een ergere afleider (tegel "Eigen idee") of een truc om je niet te laten afleiden (hand voor de hoek van het scherm, zachtjes "visje" zeggen). Eerst voorspellen, dan doen. Het scherm toont ronde 1 en ronde 2 onder elkaar. Vergelijk binnen een ronde (met tegen zonder afleider): in ronde 2 is iedereen sowieso sneller door de oefening. |
-| 50–60 | Delen en meenemen | Elk tweetal vertelt één ontdekking. Wanneer is snel afgeleid zijn handig (ober, keeper, oermens) en wanneer niet (luchtverkeersleider, rekenen)? Wat ga je zelf anders doen bij je huiswerk? |
+| 5–12 | Deel 1: Zoek de T | Iedereen doet "Zoek de T" op de eigen Chromebook (ongeveer 3 minuten). Geen uitleg vooraf over pop-out. Daarna in tweetallen: bij welke ronde maakte het aantal letters het meest uit? Laat dan dia 3 van de lespagina zien. |
+| 12–21 | Eyetracker | Eén vrijwilliger, de rest kijkt mee. Eerst instellen (9 stippen), dan het toernooi: de kinderen kiezen drie of vier plaatjes waarvan zij denken dat ze onweerstaanbaar zijn en voorspellen in tweetallen de winnaar. Zie "Het toernooi" hieronder. |
+| 21–26 | Vraag en voorspelling | Onderzoeksvraag: wat leidt het meest af? Tweetallen bedenken afleiders. Kies samen twee tegels. Elk tweetal zet een voorspelling op het vel. Dia 6 van de lespagina toont de stappen. |
+| 26–35 | Deel 2, ronde 1 | Iedereen doet "Zoek het visje" met dezelfde twee afleiders. Daarna zet elk kind stippen op het vel en vergelijkt met het maatje. |
+| 35–40 | Het brein | Nu pas de uitleg, aan de hand van wat ze zagen: dia 5 van de lespagina. Aandacht is een zaklamp. De baas in je hoofd kiest waar de lamp schijnt. De alarmbel trekt de lamp ergens anders heen. |
+| 40–52 | Deel 2, ronde 2 | Elk tweetal kiest zelf een verandering: een ergere afleider (tegel "Eigen idee") of een truc om je niet te laten afleiden (hand voor de hoek van het scherm, zachtjes "visje" zeggen). Eerst voorspellen, dan doen. Het scherm toont ronde 1 en ronde 2 onder elkaar. Vergelijk binnen een ronde (met tegen zonder afleider): in ronde 2 is iedereen sowieso sneller door de oefening. |
+| 52–60 | Delen en meenemen | Elk tweetal vertelt één ontdekking. Dia 7: wanneer is snel afgeleid zijn handig en wanneer niet? Dia 8: wat ga je zelf anders doen bij je huiswerk? |
+
+Het uur zit vol. Loopt het uit, sla dan ronde 2 over. "Vrij kijken" met de eyetracker en dia 2 (kijken en opletten) zijn extra's voor als er tijd over is.
 
 Voor de middenbouw: sla zo nodig ronde 2 over en neem meer tijd voor de eyetracker en het delen.
 
@@ -70,7 +74,15 @@ Uit het notebook "Active Youth", samengevat via NotebookLM. Gebruik dit als acht
 - **Wat niet helpt.** Wiebelkussens en zitballen laten bij gewone leerlingen geen effect zien (Fedewa e.a., 2015). Mopperen en straffen werken averechts (Bijstra e.a., 2019).
 - **Bewegen.** Een korte beweegpauze van een paar minuten heeft volgens de meta-analyses geen aantoonbaar effect op zo'n taak; effecten zijn gevonden bij sessies van 20 minuten of langer en zijn klein (Song e.a., 2022; Takacs & Kassai, 2019). Daarom is bewegen geen conditie in dit onderzoek. "Commando" aan het begin is een ervaring en geen meting.
 
-## De taak
+## Deel 1: Zoek de T
+
+- Tussen de L-en staat één T. Staat de T links van de streep, dan druk je ←, anders →.
+- Drie rondes: **kleur** (rode T tussen zwarte L-en, alles gedraaid), **scheef** (zwarte T 15 graden gedraaid tussen rechte L-en) en **zoeken** (alles zwart en alles gedraaid). Gedraaid betekent hier een kwartslag, een halve slag of driekwart.
+- In elke ronde staan er soms weinig en soms veel letters: 6 en 16 in de middenbouw, 8 en 24 in de bovenbouw. De eerste twee per ronde zijn oefening en tellen niet mee.
+- De uitslag toont per ronde de middelste tijd bij weinig en bij veel letters, en hoeveel de extra letters kostten.
+- Wat je mag verwachten: bij kleur maakt het aantal letters weinig uit, bij zoeken wel. Met vijf of zes metingen per balk kan dat bij een enkel kind anders uitvallen. De scheve T is een gok: 15 graden is een klein verschil.
+
+## Deel 2: Zoek het visje
 
 - Zoek het oranje visje en druk op de pijltoets van de kant waar het heen zwemt. De knoppen onderin werken ook.
 - Middenbouw: 12 rondes per afleider, weinig plaatjes. Bovenbouw: 16 rondes per afleider, met andere vissen ertussen.
@@ -105,4 +117,4 @@ Geen van deze artikelen heeft een les als deze getest. De les past de algemene p
 
 ## Niet getest
 
-De taak is alleen getest in een browser op de MacBook. Het schoolnetwerk en de Chromebooks zijn niet getest. Het toernooi, het bijstellen en de groene stippen zijn getest met een nagebootste blik en niet met de camera.
+De taak is alleen getest in een browser op de MacBook. Het schoolnetwerk en de Chromebooks zijn niet getest. Het toernooi, het bijstellen en de groene stippen zijn getest met een nagebootste blik en niet met de camera. "Zoek de T" is getest met een script dat de toetsen indrukt, niet met kinderen: of de rondes voor de middenbouw de goede lengte en moeilijkheid hebben, weet je pas in de les.

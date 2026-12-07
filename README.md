@@ -2,7 +2,8 @@
 
 Lesmateriaal voor een uur over aandacht, voor kinderen van 7 tot 12 jaar.
 
-- `index.html`: zoektaak met afleiders. Draait volledig in de browser en verstuurt niets.
+- `index.html`: twee taken, "Zoek de T" (pop-out en zoeken) en "Zoek het visje" (zoeken met afleiders). Draait volledig in de browser en verstuurt niets.
+- `les.html`: lespagina met demo's en uitleg over aandacht en het brein.
 - `oog.html`: eyetracker-demo met WebGazer. Het camerabeeld blijft in de browser.
 - `noodplan.html`: printbare zoekbladen.
 - `draaiboek.md`: verloop van de les.

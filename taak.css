@@ -26,6 +26,8 @@ button { font: inherit; cursor: pointer; }
 .keuze:hover, .keuze:focus-visible { border-color: #1c7ed6; outline: none; }
 .emoji { font-size: 80px; line-height: 1; }
 .start { font-size: 30px; font-weight: 700; padding: 16px 44px; border-radius: 999px; border: 0; background: #1c7ed6; color: #fff; }
+.start.grijs { background: #6b879b; }
+a.keuze { text-decoration: none; }
 .start:disabled { background: #b8c9d6; cursor: default; }
 .link { background: none; border: 0; color: #1c7ed6; font-size: 20px; text-decoration: underline; padding: 8px; }
 kbd { display: inline-block; min-width: 54px; padding: 4px 12px; border-radius: 12px; border: 3px solid #12324a; background: #fff; font-size: 30px; font-weight: 700; }
@@ -51,12 +53,12 @@ kbd { display: inline-block; min-width: 54px; padding: 4px 12px; border-radius: 
 #zee { position: relative; flex: 1; background: #d5f1ff; overflow: hidden; }
 #zee.fout { animation: schud 0.3s; background: #ffd9d9; }
 #laag-achter, #laag-items, #laag-voor { position: absolute; inset: 0; pointer-events: none; }
-#wacht { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 60px; color: #7fb6d6; display: none; }
-#balk { height: 84px; display: flex; align-items: center; gap: 20px; padding: 0 20px; background: #12324a; }
+.wacht { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 60px; color: #7fb6d6; display: none; }
+.balk { height: 84px; display: flex; align-items: center; gap: 20px; padding: 0 20px; background: #12324a; }
 .pijl { width: 120px; height: 64px; border-radius: 18px; border: 0; background: #fff; font-size: 40px; font-weight: 700; color: #12324a; }
 .pijl:active { background: #ffd43b; }
-#voortgang { flex: 1; height: 14px; background: #2b516d; border-radius: 999px; overflow: hidden; }
-#voortgang-vulling { height: 100%; width: 0; background: #ffd43b; transition: width 0.2s; }
+.voortgang { flex: 1; height: 14px; background: #2b516d; border-radius: 999px; overflow: hidden; }
+.voortgang-vulling { height: 100%; width: 0; background: #ffd43b; transition: width 0.2s; }
 
 .item { position: absolute; transform: translate(-50%, -50%); line-height: 1; }
 .item svg { display: block; }
@@ -86,7 +88,7 @@ kbd { display: inline-block; min-width: 54px; padding: 4px 12px; border-radius: 
 @keyframes val { from { transform: translateY(0) rotate(0); } to { transform: translateY(120vh) rotate(360deg); } }
 @keyframes schud { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
 
-#uitslag { width: min(760px, 92vw); display: flex; flex-direction: column; gap: 12px; }
+.uitslag { width: min(760px, 92vw); display: flex; flex-direction: column; gap: 12px; }
 .regel { display: grid; grid-template-columns: 210px 1fr 150px; align-items: center; gap: 12px; background: #fff; border-radius: 18px; padding: 10px 16px; border: 3px solid #cfe3f0; }
 .regel .naam { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; text-align: left; }
 .regel .naam .emoji { font-size: 40px; }
@@ -95,6 +97,21 @@ kbd { display: inline-block; min-width: 54px; padding: 4px 12px; border-radius: 
 .regel.basis .staaf div { background: #2f9e44; }
 .regel .tijd { font-size: 34px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
 .regel .tijd small { display: block; font-size: 14px; font-weight: 400; color: #5b7a90; }
+
+.veld { position: relative; flex: 1; background: #fff; overflow: hidden; }
+.veld.fout { animation: schud 0.3s; background: #ffd9d9; }
+.streep { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 4px dashed #cfe3f0; }
+#t-letters { position: absolute; inset: 0; }
+.tl { position: absolute; transform: translate(-50%, -50%); line-height: 0; }
+.t-voorbeeld { display: flex; gap: 60px; }
+.t-voorbeeld div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 22px; }
+.t-plaatje { position: relative; width: min(520px, 90vw); height: 220px; background: #fff; border: 3px solid #cfe3f0; border-radius: 18px; flex-shrink: 0; }
+.regel.dubbel { grid-template-columns: 170px 1fr 70px; }
+.paren { display: flex; flex-direction: column; gap: 6px; }
+.paar { display: grid; grid-template-columns: 90px 1fr 70px; align-items: center; gap: 10px; font-size: 16px; }
+.paar b { font-size: 24px; font-variant-numeric: tabular-nums; text-align: right; }
+.paar .staaf div { background: #74c0fc; }
+.paar.veel .staaf div { background: #1c7ed6; }
 
 @media (max-height: 640px) {
   h1 { font-size: 30px; }
